@@ -8,7 +8,7 @@
 <style>
 /* ═══════════════════════════════════════════
    DESIGN TOKENS
-   The Honest Navigator — v1.5
+   The Honest Navigator — v1.6
    v1.3 (Nov 2026): fonte display passa de Awesome Serif
    (comercial, sem licença web) para Fraunces afinada (OFL).
    v1.4 (Nov 2026): botões com "light chase" no hover (substitui a
@@ -17,6 +17,7 @@
    lê ou vê é recto); menu em pill de vidro com cápsula deslizante,
    páginas numeradas como fotogramas; saem os parênteses [ ] e o pulse
    do menu.
+   v1.6 (Dez 2026): cursor "ponto de luz".
 ═══════════════════════════════════════════ */
 :root {
   /* ── Backgrounds ── */
@@ -413,7 +414,7 @@ body {
 <nav class="ds-nav">
   <div style="display:flex;align-items:baseline;gap:16px;">
     <span class="ds-nav-brand">The Honest Navigator</span>
-    <span class="ds-nav-meta">Design System — v1.5</span>
+    <span class="ds-nav-meta">Design System — v1.6</span>
   </div>
   <ul class="ds-nav-links">
     <li><a href="#colours">Cores</a></li>
@@ -763,6 +764,15 @@ body {
         </div>
       </div>
       <p class="ds-caption">Dot laranja 7px com pulse CSS. Só no cabeçalho da página Agora ("Actualizado em…"); nunca no menu. Texto: Anybody 10px / uppercase / decorativo (#4A4540, não é texto de conteúdo). Parado com prefers-reduced-motion.</p>
+    </div>
+
+    <div class="component-block">
+      <span class="ds-label">Cursor — ponto de luz</span>
+      <div class="component-demo" style="display:flex;align-items:center;gap:48px;">
+        <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#F5EDD0;box-shadow:0 0 10px 3px rgba(232,180,90,0.55);"></span>
+        <span style="display:inline-block;width:44px;height:44px;border-radius:50%;background:rgba(245,225,185,0.22);box-shadow:0 0 24px 2px rgba(232,180,90,0.55);"></span>
+      </div>
+      <p class="ds-caption">Ponto creme de 8px com brilho âmbar (mix-blend screen). Sobre o que é clicável abre-se num halo de 44px. Segue o rato sem atraso. Só com rato (hover: hover e pointer: fine); em campos de texto, com movimento reduzido ou em alto contraste volta o cursor do sistema. Implementação: assets/js/cursor.js.</p>
     </div>
 
     <div class="component-block">

@@ -60,9 +60,14 @@ Cápsula com "light chase" no hover e no foco: uma luz âmbar → creme corre à
 **4 Dez 2026: Projectos com visor de presets.**
 O destaque dos presets é um visor antes/depois com as fotos reais dos seis presets: arrasta-se para comparar com o original e escolhe-se o preset. É o produto a demonstrar-se a si próprio, com assets que já existiam.
 
+**4 Dez 2026: cursor "ponto de luz".**
+O cursor é a fonte da luz que já segue o rato: um ponto creme com brilho âmbar, que se abre num halo sobre o que é clicável. Testaram-se outras duas hipóteses, "diafragma" (um anel que fecha) e "foco" (cantos de autofoco). O foco saiu por ser parente dos parênteses e das marcas de visor.
+- Só com rato. Em toque, a luz segue o dedo como antes.
+- O ponto segue o rato sem atraso.
+- O cursor do sistema volta em campos de texto, com movimento reduzido e em modo de alto contraste.
+
 ## Em aberto
 
-- [ ] Cursor personalizado (ideia: o cursor como fonte de luz, ou uma cruz de visor).
 - [ ] Link directo para o produto Natural (0 €) na Payhip. Hoje aponta para a loja.
 - [ ] Frase sobre o que faz o Honest Navigator Post Creator (marcada com `[ ]` no Agora).
 - [ ] Reescrever os textos do Agora e dos Projectos com as minhas palavras. Os actuais são rascunhos.
