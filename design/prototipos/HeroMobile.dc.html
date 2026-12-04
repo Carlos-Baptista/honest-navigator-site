@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Hero — mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@300;400;500&family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#1C1B17}
+[style*="Fraunces"]{font-variation-settings:'SOFT' 0,'WONK' 0}
+a{color:#C4B49A}
+.hn-scroll{scrollbar-width:none}.hn-scroll::-webkit-scrollbar{display:none}
+.hn-lang{background:none;border:0;padding:0 8px;min-height:44px;min-width:36px;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit}
+.hn-btn:focus-visible,.hn-lang:focus-visible,.pl a:focus-visible{outline:1px solid #C8A040;outline-offset:2px}
+@property --hn-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.hn-btn{position:relative;transition:box-shadow .3s}
+.hn-btn::before{content:"";position:absolute;inset:-2px;padding:2px;border-radius:inherit;background:conic-gradient(from var(--hn-a),transparent 0 62%,#C8A040 80%,#F5EDD0 90%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none}
+.hn-btn:active::before,.hn-btn:focus-visible::before{opacity:1;animation:hn-chase 1.8s linear infinite}
+@keyframes hn-chase{to{--hn-a:360deg}}
+.pl{position:relative;display:inline-flex;align-items:center;padding:4px;border-radius:999px;background:rgba(34,32,24,0.38);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:0.5px solid rgba(237,229,216,0.14);box-shadow:inset 0 1px 0 rgba(255,245,225,0.10),0 6px 20px rgba(0,0,0,0.35)}
+.pl a{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;border-radius:999px;color:#C4B49A;text-decoration:none;font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;line-height:1}
+.pl a:nth-of-type(1){width:104px}.pl a:nth-of-type(2){width:124px}.pl a:nth-of-type(3){width:96px;margin-left:8px}
+.pl a[aria-current],.pl a:active{color:#EDE5D8}.pl .n{font-size:10px;color:#A89880}.pl a[aria-current] .n{color:#C8A040}
+.ind{position:absolute;z-index:1;top:4px;height:44px;border-radius:999px;background:linear-gradient(180deg,rgba(237,229,216,0.16),rgba(232,190,120,0.08));border:0.5px solid rgba(237,229,216,0.2);box-shadow:inset 0 1px 0 rgba(255,245,225,0.2),0 0 20px rgba(200,160,64,0.18);transition:left .5s cubic-bezier(.3,1.35,.5,1),width .5s cubic-bezier(.3,1.35,.5,1),opacity .25s;pointer-events:none}
+@media (prefers-reduced-motion: reduce){.ind,.hn-fade{transition:none!important}.hn-btn::before{animation:none}}
+@media (prefers-reduced-transparency: reduce){.pl{background:#222018;backdrop-filter:none;-webkit-backdrop-filter:none}}
+</style>
+</helmet>
+<div class="hn-scroll" onScroll="{{ onScroll }}" onTouchStart="{{ onTouch }}" onTouchMove="{{ onTouch }}" onTouchEnd="{{ onLeave }}" onMouseMove="{{ onMove }}" onMouseLeave="{{ onLeave }}" style="width: 390px; height: 844px; overflow-y: auto; overflow-x: hidden; background: #1C1B17; font-family: 'Anybody', sans-serif; font-weight: 300; color: #C4B49A; position: relative">
+<div style="height: 1700px; position: relative">
+<div style="position: sticky; top: 0; width: 390px; height: 844px; overflow: hidden">
+
+<div aria-hidden="true" style="position: absolute; inset: 0; background: #000; opacity: {{ shade }}; pointer-events: none"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(ellipse 90% 50% at 30% 15%, rgba(200,160,64,0.22), rgba(200,96,26,0.06) 45%, transparent 75%); opacity: {{ glow }}; pointer-events: none"></div>
+<svg aria-hidden="true" width="390" height="844" style="position: absolute; inset: 0; opacity: {{ grain }}; mix-blend-mode: soft-light; pointer-events: none"><filter id="hn-grainm"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="390" height="844" filter="url(#hn-grainm)"></rect></svg>
+<canvas ref="{{ setCanvas }}" data-hn-dust="1" aria-hidden="true" style="position: absolute; inset: 0; width: 390px; height: 844px; pointer-events: none"></canvas>
+
+<header style="position: absolute; z-index: 2; left: 20px; right: 12px; top: 14px; height: 44px; display: flex; justify-content: space-between; align-items: center">
+<a href="HeroMobile.dc.html" aria-current="page" style="font-family: 'Fraunces', Georgia, serif; font-size: 18px; color: #EDE5D8; text-decoration: none">The Honest Navigator</a>
+<div role="group" aria-label="Idioma" style="display: flex; align-items: center; font-size: 11px; font-weight: 400; letter-spacing: 0.10em; text-transform: uppercase">
+<button class="hn-lang" type="button" aria-pressed="{{ ptOn }}" onClick="{{ setPt }}" style="color: {{ ptColor }}">PT</button>
+<span aria-hidden="true" style="color: #5A5048">/</span>
+<button class="hn-lang" type="button" aria-pressed="{{ enOn }}" onClick="{{ setEn }}" style="color: {{ enColor }}">EN</button>
+</div>
+</header>
+
+<main style="position: absolute; z-index: 1; left: 24px; right: 24px; top: 96px; bottom: 150px; display: flex; flex-direction: column; justify-content: center; gap: 22px">
+<span style="font-size: 11px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: #C8A040; font-variant-numeric: tabular-nums">{{ status }} · {{ shutter }} · EV {{ evLabel }}</span>
+<h1 ref="{{ setHead }}" data-hn-head="1" style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 250; font-size: 64px; line-height: 0.95; letter-spacing: -0.015em; color: #EDE5D8; opacity: {{ solid }}; text-shadow: 0 0 30px rgba(200,160,64,{{ halo }})">The Honest<br>Navigator</h1>
+<div class="hn-fade" style="display: flex; flex-direction: column; gap: 22px; opacity: {{ reveal }}; transform: translateY({{ lift }}px); transition: opacity .2s linear">
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #C4B49A">{{ t.sub }}</p>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+<a class="hn-btn" href="https://payhip.com/sircharlesvonbaptist" style="display: flex; align-items: center; justify-content: center; align-self: stretch; min-height: 52px; border-radius: 999px; background: #C8601A; color: #EDE5D8; text-decoration: none; font-size: 12px; font-weight: 400; letter-spacing: 0.10em; text-transform: uppercase">{{ t.cta }}</a>
+<span style="font-size: 12px; color: #A89880">{{ t.free }}</span>
+</div>
+</div>
+</main>
+
+<span class="hn-fade" style="position: absolute; z-index: 2; left: 0; right: 0; bottom: 92px; text-align: center; font-size: 11px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: #A89880; opacity: {{ hint }}">{{ t.hint }}</span>
+
+<nav aria-label="Principal" style="position: absolute; z-index: 3; left: 0; right: 0; bottom: 22px; display: flex; justify-content: center">
+<div class="pl" onClick="{{ navNoop }}">
+<span aria-hidden="true" class="ind" style="left: {{ navLeft }}px; width: {{ navW }}px; opacity: {{ navIndO }}"></span>
+<a href="AgoraMobile.dc.html" onTouchStart="{{ navH0 }}" onFocus="{{ navH0 }}"><span class="n">01</span>{{ t.now }}</a>
+<a href="ProjectosMobile.dc.html" onTouchStart="{{ navH1 }}" onFocus="{{ navH1 }}"><span class="n">02</span>{{ t.projects }}</a>
+<a href="https://payhip.com/sircharlesvonbaptist" onTouchStart="{{ navH2 }}" onFocus="{{ navH2 }}">Presets<svg aria-hidden="true" width="8" height="8" viewBox="0 0 10 10"><path d="M2 8L8 2M3.5 2H8V6.5" stroke="currentColor" stroke-width="1.1" fill="none"></path></svg></a>
+</div>
+</nav>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"particles":{"editor":"range","default":900,"min":400,"max":1600,"step":100,"section":"Pó"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { p: 0, lang: 'pt', navH: null };
+    this.p = 0; this.mx = 200; this.my = 380; this.idle = true; this.parts = [];
+    this.setCanvas = (el) => { this.canvas = el; };
+    this.setHead = (el) => { this.head = el; };
+  }
+  componentDidMount() {
+    this.t0 = performance.now();
+    this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    this.build();
+    const loop = (now) => { this.draw(now); this.raf = requestAnimationFrame(loop); };
+    this.raf = requestAnimationFrame(loop);
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); }
+  async build() {
+    try { await document.fonts.load('250 64px Fraunces'); await document.fonts.ready; } catch (e) {}
+    if (!this.canvas) this.canvas = document.querySelector('canvas[data-hn-dust]');
+    if (!this.head) this.head = document.querySelector('h1[data-hn-head]');
+    if (!this.canvas || !this.head) { if ((this.tries = (this.tries || 0) + 1) < 50) setTimeout(() => this.build(), 200); return; }
+    const dpr = Math.min(3, window.devicePixelRatio || 1);
+    this.canvas.width = 390 * dpr; this.canvas.height = 844 * dpr;
+    this.ctx = this.canvas.getContext('2d'); this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const cr = this.canvas.getBoundingClientRect(), hr = this.head.getBoundingClientRect();
+    const k = 390 / cr.width, x0 = (hr.left - cr.left) * k, y0 = (hr.top - cr.top) * k;
+    const off = document.createElement('canvas'); off.width = 390; off.height = 844;
+    const o = off.getContext('2d');
+    o.font = '250 64px Fraunces'; o.fillStyle = '#fff'; o.textBaseline = 'alphabetic';
+    try { o.letterSpacing = '-1px'; } catch (e) {}
+    const m = o.measureText('Hg'), asc = m.fontBoundingBoxAscent || 57, desc = m.fontBoundingBoxDescent || 15, lh = 60.8;
+    ['The Honest', 'Navigator'].forEach((s, i) => o.fillText(s, x0, y0 + i * lh + (lh - asc - desc) / 2 + asc));
+    const data = o.getImageData(0, 0, 390, 844).data, pts = [];
+    for (let y = 0; y < 844; y += 2) for (let x = 0; x < 390; x += 2) if (data[(y * 390 + x) * 4 + 3] > 140) pts.push([x, y]);
+    const n = Math.min(pts.length, this.props.particles ?? 900), parts = [];
+    for (let i = 0; i < n; i++) {
+      const t = pts[Math.floor(Math.random() * pts.length)];
+      parts.push({ tx: t[0], ty: t[1], hx: Math.random() * 390, hy: 70 + Math.random() * 690, s: 0.7 + Math.random() * 1.3, d: Math.random() * 0.35, ph: Math.random() * 6.28, sp: 0.2 + Math.random() * 0.5 });
+    }
+    this.parts = parts;
+  }
+  draw(now) {
+    const c = this.ctx; if (!c) return;
+    const t = (now - this.t0) / 1000, p = this.p;
+    if (this.idle && !this.reduce && p < 0.6) { this.mx = 195 + Math.cos(t * 0.35) * 130; this.my = 400 + Math.sin(t * 0.5) * 220; }
+    c.clearRect(0, 0, 390, 844);
+    c.globalCompositeOperation = 'lighter';
+    const lightOn = 1 - Math.min(1, Math.max(0, (p - 0.55) / 0.3));
+    if (lightOn > 0) {
+      const g = c.createRadialGradient(this.mx, this.my, 0, this.mx, this.my, 240);
+      g.addColorStop(0, 'rgba(245,210,140,' + (0.26 * lightOn) + ')');
+      g.addColorStop(0.25, 'rgba(200,160,64,' + (0.16 * lightOn) + ')');
+      g.addColorStop(0.6, 'rgba(200,96,26,' + (0.06 * lightOn) + ')');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = g; c.fillRect(0, 0, 390, 844);
+    }
+    const conv = Math.min(1, Math.max(0, (p - 0.1) / 0.5));
+    const fade = 1 - Math.min(1, Math.max(0, (p - 0.7) / 0.2)) * 0.9;
+    const wob = this.reduce ? 0 : 1;
+    for (let i = 0; i < this.parts.length; i++) {
+      const q = this.parts[i];
+      let e = Math.min(1, Math.max(0, (conv - q.d) / 0.65));
+      e = e < 0.5 ? 4 * e * e * e : 1 - Math.pow(-2 * e + 2, 3) / 2;
+      const dx = q.hx + Math.sin(t * q.sp + q.ph) * 14 * wob, dy = q.hy + Math.cos(t * q.sp * 0.8 + q.ph) * 10 * wob;
+      const x = dx + (q.tx - dx) * e, y = dy + (q.ty - dy) * e;
+      const lit = Math.max(0, 1 - Math.hypot(x - this.mx, y - this.my) / 180) * lightOn;
+      const a = Math.min(1, (0.10 + lit * 0.85 + e * 0.45) * fade);
+      if (a < 0.02) continue;
+      c.fillStyle = 'rgba(245,225,185,' + a.toFixed(3) + ')';
+      c.fillRect(x, y, q.s, q.s);
+    }
+    c.globalCompositeOperation = 'source-over';
+  }
+  renderVals() {
+    const p = Math.max(0, Math.min(1, this.state.p || 0));
+    const en = this.state.lang === 'en';
+    const shutters = ['1/1000','1/800','1/640','1/500','1/400','1/320','1/250','1/200','1/160','1/125'];
+    const pe = Math.max(0, Math.min(1, (p - 0.1) / 0.75));
+    const step = Math.round(pe * 9), ev = -3 + step / 3;
+    const solid = Math.max(0, Math.min(1, (p - 0.66) / 0.2));
+    const reveal = Math.max(0, Math.min(1, (p - 0.82) / 0.16));
+    const pos = [4, 108, 240], ws = [104, 124, 96], h = this.state.navH;
+    const point = (e) => { const r = e.currentTarget.getBoundingClientRect(), k = 390 / r.width; return [(e.clientX - r.left) * k, (e.clientY - r.top) * k]; };
+    return {
+      setCanvas: this.setCanvas, setHead: this.setHead,
+      onScroll: (e) => { const el = e.currentTarget, max = el.scrollHeight - el.clientHeight; this.p = max > 0 ? el.scrollTop / max : 0; this.setState({ p: this.p }); },
+      onMove: (e) => { const q = point(e); this.mx = q[0]; this.my = q[1]; this.idle = false; },
+      onTouch: (e) => { const tt = e.touches && e.touches[0]; if (!tt) return; const r = e.currentTarget.getBoundingClientRect(), k = 390 / r.width; this.mx = (tt.clientX - r.left) * k; this.my = (tt.clientY - r.top) * k; this.idle = false; },
+      onLeave: () => { this.idle = true; this.t0 = performance.now(); },
+      setPt: () => this.setState({ lang: 'pt' }), setEn: () => this.setState({ lang: 'en' }),
+      ptOn: en ? 'false' : 'true', enOn: en ? 'true' : 'false',
+      ptColor: en ? '#A89880' : '#EDE5D8', enColor: en ? '#EDE5D8' : '#A89880',
+      t: en
+        ? { now: 'Now', projects: 'Projects', sub: 'Not a portfolio. A place to document the process.', cta: 'Get the Natural preset', free: 'Free, via Payhip', hint: 'Touch to move the light. Swipe up to expose' }
+        : { now: 'Agora', projects: 'Projectos', sub: 'Não é um portfolio. É um lugar para documentar o processo.', cta: 'Receber o preset Natural', free: 'Grátis, via Payhip', hint: 'Toca para mover a luz. Desliza para expor' },
+      status: p >= 0.999 ? (en ? 'Exposed' : 'Exposto') : (en ? 'Exposing' : 'A expor'),
+      shutter: shutters[step], evLabel: ev === 0 ? '0.0' : (ev < 0 ? '−' : '+') + Math.abs(ev).toFixed(1),
+      shade: ((1 - pe) * 0.55).toFixed(3), glow: (pe * pe).toFixed(3), grain: (0.05 + (1 - pe) * 0.12).toFixed(3),
+      solid: solid.toFixed(3), halo: (0.35 * solid).toFixed(3), reveal: reveal.toFixed(3), lift: ((1 - reveal) * 14).toFixed(1),
+      hint: Math.max(0, 1 - p * 4).toFixed(3),
+      navLeft: h == null ? pos[0] : pos[h], navW: h == null ? ws[0] : ws[h], navIndO: h == null ? 0 : 1,
+      navH0: () => this.setState({ navH: 0 }), navH1: () => this.setState({ navH: 1 }), navH2: () => this.setState({ navH: 2 }),
+      navNoop: () => {}
+    };
+  }
+}
+</script>
+</body>
+</html>

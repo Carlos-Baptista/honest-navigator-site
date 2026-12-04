@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Comparação de fontes display</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@300;400&family=Instrument+Serif&family=Gloock&family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#1C1B17}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1600px; box-sizing: border-box; padding: 72px 120px; background: #1C1B17; font-family: 'Anybody', sans-serif; font-weight: 300; color: #C4B49A; display: flex; flex-direction: column; gap: 28px">
+<header style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 11px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: #C8601A">Fonte display</span>
+<h1 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 42px; line-height: 1.1; color: #EDE5D8">Seis versões, o mesmo texto</h1>
+</header>
+<sc-for list="{{ fonts }}" as="f" hint-placeholder-count="4">
+<section style="display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 48px; padding-top: 28px; border-top: 0.5px solid rgba(200,186,168,0.14)">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 16px; font-weight: 400; color: #EDE5D8">{{ f.name }}</span>
+<span style="font-size: 12px; font-weight: 400; letter-spacing: 0.10em; text-transform: uppercase; color: {{ f.c }}">{{ f.lic }}</span>
+<span style="font-size: 13px; line-height: 1.6; color: #A89880">{{ f.note }}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<span style="font-family: {{ f.stack }}; font-weight: {{ f.w }}; font-size: 72px; line-height: 1.05; letter-spacing: -0.015em; font-variation-settings: {{ f.fvs }}; color: #EDE5D8; white-space: nowrap">The Honest Navigator</span>
+<span style="font-family: {{ f.stack }}; font-weight: {{ f.w }}; font-size: 48px; line-height: 1.2; color: #C4B49A; font-variation-settings: {{ f.fvs }}">Il1 · Ilha · Ilustração · 9,99 €</span>
+</div>
+</section>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      fonts: [
+        { name: 'Awesome Serif', lic: 'Comercial · licença web à parte', c: '#C8A040', note: 'Só aparece se estiver instalada no teu Mac. Se vires uma serif genérica, não está.', stack: "'Awesome Serif', serif", w: 300, fvs: 'normal' },
+        { name: 'Instrument Serif', lic: 'Grátis · OFL', c: '#909C78', note: 'A mais próxima em espírito: estreita, elegante, contida.', stack: "'Instrument Serif', serif", w: 400, fvs: 'normal' },
+        { name: 'Gloock', lic: 'Grátis · OFL', c: '#909C78', note: 'Mais contraste e mais peso. Mais editorial, menos discreta.', stack: "'Gloock', serif", w: 400, fvs: 'normal' },
+        { name: 'Fraunces (padrão)', lic: 'Grátis · OFL', c: '#909C78', note: 'Como quase toda a gente a usa: definições de origem.', stack: "'Fraunces', serif", w: 300, fvs: 'normal' },
+        { name: 'Fraunces (afinada)', lic: 'Grátis · OFL', c: '#909C78', note: 'Peso 250, tamanho óptico máximo, sem as formas tortas (WONK 0) e sem arredondar (SOFT 0).', stack: "'Fraunces', serif", w: 250, fvs: "'opsz' 144, 'SOFT' 0, 'WONK' 0" },
+        { name: 'Anybody (UI)', lic: 'Grátis · OFL · já escolhida', c: '#909C78', note: 'A fonte do resto do site: menu, botões, texto corrido. Vê o I e o l aqui também.', stack: "'Anybody', sans-serif", w: 300, fvs: 'normal' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

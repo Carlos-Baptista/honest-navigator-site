@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Hero — Exposição</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@300;400;500&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#1C1B17}
+a{color:#C4B49A}a:hover{color:#EDE5D8}
+.hn-scroll{scrollbar-width:thin;scrollbar-color:#3A3530 transparent}
+.hn-btn:focus-visible,.hn-nav a:focus-visible{outline:1px solid #C8A040;outline-offset:4px}
+.hn-btn:hover{opacity:.85}
+@media (prefers-reduced-motion: reduce){.hn-fade{transition:none!important}}
+</style>
+</helmet>
+<div class="hn-scroll" onScroll="{{ onScroll }}" style="width: 1440px; height: 900px; overflow-y: auto; overflow-x: hidden; background: #1C1B17; font-family: 'Anybody', sans-serif; font-weight: 300; color: #C4B49A; position: relative">
+<div style="height: 1700px; position: relative">
+<div style="position: sticky; top: 0; height: 900px; overflow: hidden; box-sizing: border-box; padding: 40px 120px; display: flex; flex-direction: column">
+
+<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 28% 18%, rgba(200,160,64,0.20), rgba(200,96,26,0.06) 45%, transparent 75%); opacity: {{ glow }}; pointer-events: none"></div>
+<svg aria-hidden="true" width="1440" height="900" style="position: absolute; inset: 0; opacity: {{ grain }}; mix-blend-mode: overlay; pointer-events: none"><filter id="hn-grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="1440" height="900" filter="url(#hn-grain)"></rect></svg>
+
+<nav class="hn-nav" aria-label="Principal" style="position: relative; display: flex; justify-content: space-between; align-items: center">
+<a href="#" style="font-family: 'Awesome Serif', 'Instrument Serif', Georgia, serif; font-size: 22px; color: #EDE5D8; text-decoration: none">The Honest Navigator</a>
+<div style="display: flex; gap: 32px; font-size: 11px; font-weight: 400; letter-spacing: 0.10em; text-transform: uppercase">
+<a href="#" style="text-decoration: none">[ Agora ]</a>
+<a href="#" style="text-decoration: none">[ Projectos ]</a>
+<a href="https://payhip.com/sircharlesvonbaptist" style="text-decoration: none">[ Presets ] ↗</a>
+</div>
+</nav>
+
+<main style="position: relative; flex-grow: 1; display: flex; flex-direction: column; justify-content: center; gap: 28px">
+<div style="display: flex; align-items: center; gap: 16px; max-width: 520px">
+<span style="font-size: 11px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: #C8601A; white-space: nowrap">{{ status }}</span>
+<span style="flex-grow: 1; height: 0.5px; background: rgba(200,186,168,0.14)"></span>
+</div>
+<h1 style="margin: 0; font-family: 'Awesome Serif', 'Instrument Serif', Georgia, serif; font-weight: 300; font-size: 168px; line-height: 0.95; letter-spacing: -0.015em; color: #EDE5D8; filter: {{ headFilter }}">The Honest<br>Navigator</h1>
+<div class="hn-fade" style="display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; opacity: {{ reveal }}; transform: translateY({{ lift }}px); transition: opacity .2s linear">
+<p style="margin: 0; max-width: 460px; font-size: 18px; line-height: 1.6; color: #C4B49A">Não é um portfolio. É um lugar para documentar o processo.</p>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 10px">
+<a class="hn-btn" href="https://payhip.com/sircharlesvonbaptist" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; background: #C8601A; color: #EDE5D8; text-decoration: none; font-size: 12px; font-weight: 400; letter-spacing: 0.10em; text-transform: uppercase">Receber o preset Natural ↗</a>
+<span style="font-size: 12px; color: #8B7D6B">Grátis, via Payhip</span>
+</div>
+</div>
+</main>
+
+<footer style="position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div role="img" aria-label="Fotómetro: {{ evLabel }}" style="position: relative; width: 380px; height: 34px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; height: 14px">
+<sc-for list="{{ ticks }}" as="t" hint-placeholder-count="19">
+<span style="width: 1px; height: {{ t.h }}px; background: {{ t.c }}"></span>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; margin-top: 6px; font-size: 10px; letter-spacing: 0.06em; color: #8B7D6B">
+<span>−3</span><span>−2</span><span>−1</span><span>0</span><span>+1</span><span>+2</span><span>+3</span>
+</div>
+<span style="position: absolute; top: -8px; left: {{ needle }}%; width: 7px; height: 7px; margin-left: -3px; border-radius: 50%; background: #C8A040"></span>
+</div>
+<div style="display: flex; gap: 20px; font-size: 12px; font-weight: 400; letter-spacing: 0.08em; color: #C4B49A; font-variant-numeric: tabular-nums">
+<span>f/2.8</span><span>{{ shutter }}</span><span>ISO 400</span><span style="color: #C8A040">EV {{ evLabel }}</span>
+</div>
+</div>
+<span class="hn-fade" style="font-size: 11px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: #8B7D6B; opacity: {{ hint }}">Faz scroll para expor ↓</span>
+</footer>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { p: 0 };
+  }
+  renderVals() {
+    const p = Math.max(0, Math.min(1, this.state.p || 0));
+    const shutters = ['1/1000','1/800','1/640','1/500','1/400','1/320','1/250','1/200','1/160','1/125'];
+    const step = Math.round(p * 9);
+    const ev = -3 + step / 3;
+    const evLabel = ev === 0 ? '0.0' : (ev < 0 ? '−' : '+') + Math.abs(ev).toFixed(1);
+    const ticks = [];
+    for (let i = 0; i <= 18; i++) {
+      const major = i % 3 === 0;
+      const lit = (i - 9) / 3 <= ev && i <= 9;
+      ticks.push({ h: major ? 14 : 7, c: lit ? '#C8A040' : (major ? '#8B7D6B' : '#5A5048') });
+    }
+    const reveal = Math.max(0, Math.min(1, (p - 0.72) / 0.28));
+    const b = 0.1 + 0.9 * p;
+    return {
+      onScroll: (e) => {
+        const el = e.currentTarget;
+        const max = el.scrollHeight - el.clientHeight;
+        this.setState({ p: max > 0 ? el.scrollTop / max : 0 });
+      },
+      headFilter: 'brightness(' + b.toFixed(3) + ') contrast(' + (0.7 + 0.3 * p).toFixed(3) + ') blur(' + ((1 - p) * 3).toFixed(2) + 'px)',
+      glow: (p * p).toFixed(3),
+      grain: (0.08 + (1 - p) * 0.32).toFixed(3),
+      reveal: reveal.toFixed(3),
+      lift: ((1 - reveal) * 16).toFixed(1),
+      hint: Math.max(0, 1 - p * 3).toFixed(3),
+      status: p >= 0.999 ? 'Exposto' : 'A expor',
+      shutter: shutters[step],
+      evLabel: evLabel,
+      needle: ((ev + 3) / 6 * 100).toFixed(2),
+      ticks: ticks
+    };
+  }
+}
+</script>
+</body>
+</html>

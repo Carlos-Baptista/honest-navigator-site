@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projectos · The Honest Navigator</title>
+<meta name="hn-title-en" content="Projects · The Honest Navigator">
+<meta name="description" content="Presets de Lightroom, a app Honest Navigator Post Creator e outros projectos, acabados e por acabar.">
+<meta name="theme-color" content="#1C1B17">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/anybody-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+<script defer src="../assets/js/i18n.js"></script>
+<script defer src="../assets/js/nav-pill.js"></script>
+<script defer src="../assets/js/pages.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content">Saltar para o conteúdo</a>
+<div class="page-glow" aria-hidden="true"></div>
+
+<header class="site-header">
+  <a class="brand" href="../">The Honest Navigator</a>
+  <div class="lang-switch" role="group" aria-label="Idioma" data-en-label="Language">
+    <button type="button" data-lang="pt" aria-pressed="true">PT</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<nav class="nav-pill" aria-label="Principal" data-en-label="Main">
+  <span class="nav-pill__ind" aria-hidden="true"></span>
+  <a href="../agora/"><span class="n">01</span><span data-en="Now">Agora</span></a>
+  <a href="./" aria-current="page"><span class="n">02</span><span data-en="Projects">Projectos</span></a>
+  <a class="ext" href="https://payhip.com/sircharlesvonbaptist">Presets<svg aria-hidden="true" width="9" height="9" viewBox="0 0 10 10"><path d="M2 8L8 2M3.5 2H8V6.5" stroke="currentColor" stroke-width="1.1" fill="none"/></svg><span class="sr-only" data-en="(Payhip store)">(loja Payhip)</span></a>
+</nav>
+
+<main id="main" class="page">
+  <header class="page-head">
+    <span class="label" data-en="Done and not yet">Feito e por fazer</span>
+    <h1 class="page-head__title" data-en="Projects">Projectos</h1>
+    <p class="page-head__lede" data-en="Some things are finished, others aren't yet. Both live here.">Algumas coisas estão acabadas, outras ainda não. Ficam aqui as duas.</p>
+  </header>
+
+  <section class="feature" aria-labelledby="presets-title">
+    <div class="viewer" data-viewer>
+      <div class="compare">
+        <img src="../assets/img/presets/original-720.webp" srcset="../assets/img/presets/original-720.webp 720w, ../assets/img/presets/original-1080.webp 1080w" sizes="(max-width: 760px) 92vw, 46vw" width="1080" height="1620" alt="Fotografia original, sem preset: uma estrada molhada numa floresta com nevoeiro e um homem a caminhar ao centro." loading="lazy" decoding="async">
+        <img class="compare__after" src="../assets/img/presets/natural-720.webp" srcset="../assets/img/presets/natural-720.webp 720w, ../assets/img/presets/natural-1080.webp 1080w" sizes="(max-width: 760px) 92vw, 46vw" width="1080" height="1620" alt="A mesma fotografia com o preset Natural." loading="lazy" decoding="async">
+        <span class="compare__tag compare__tag--before">Original</span>
+        <span class="compare__tag compare__tag--after">Natural</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparar original e preset" data-en-label="Compare original and preset">
+        <span class="compare__line" aria-hidden="true"></span>
+        <span class="compare__handle" aria-hidden="true"><svg width="18" height="10" viewBox="0 0 18 10"><path d="M5 1L1 5l4 4M13 1l4 4-4 4" stroke="currentColor" stroke-width="1" fill="none"/></svg></span>
+      </div>
+      <div class="chips" role="group" aria-label="Escolher preset" data-en-label="Choose preset">
+        <button class="chip" type="button" aria-pressed="true" data-preset="natural" data-name="Natural" data-alt="A mesma fotografia com o preset Natural.">Natural<small data-en="Free">Grátis</small></button>
+        <button class="chip" type="button" aria-pressed="false" data-preset="golden" data-name="Golden" data-alt="A mesma fotografia com o preset Golden.">Golden</button>
+        <button class="chip" type="button" aria-pressed="false" data-preset="moody" data-name="Moody" data-alt="A mesma fotografia com o preset Moody.">Moody</button>
+        <button class="chip" type="button" aria-pressed="false" data-preset="olive" data-name="Olive" data-alt="A mesma fotografia com o preset Olive.">Olive</button>
+        <button class="chip" type="button" aria-pressed="false" data-preset="film" data-name="Film" data-alt="A mesma fotografia com o preset Film.">Film</button>
+        <button class="chip" type="button" aria-pressed="false" data-preset="film-fade" data-name="Film Fade" data-alt="A mesma fotografia com o preset Film Fade.">Film Fade</button>
+      </div>
+      <p class="caption" data-en="Drag across the photo to compare with the original.">Arrasta sobre a fotografia para comparar com o original.</p>
+    </div>
+
+    <div class="feature__text">
+      <span class="label" data-en="Lightroom presets">Presets Lightroom</span>
+      <h2 id="presets-title" class="feature__title">Everyday Collection</h2>
+      <p data-en="Six presets for desktop and mobile, made for the warm, organic light I like to photograph. Natural is the most versatile of the six, and it's free.">Seis presets para desktop e mobile, feitos para a luz quente e orgânica que gosto de fotografar. O Natural é o mais versátil dos seis, e é grátis.</p>
+      <span class="feature__price">9,99 €</span>
+      <div class="feature__actions">
+        <a class="btn" href="https://payhip.com/sircharlesvonbaptist" data-en="Get Natural, free">Receber o Natural, grátis</a>
+        <a class="btn btn--ghost" href="https://payhip.com/sircharlesvonbaptist"><span data-en="See the collection">Ver a colecção</span><svg aria-hidden="true" width="9" height="9" viewBox="0 0 10 10"><path d="M2 8L8 2M3.5 2H8V6.5" stroke="currentColor" stroke-width="1.1" fill="none"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="index" aria-label="Índice de projectos" data-en-label="Project index">
+    <a class="index-row" href="https://payhip.com/sircharlesvonbaptist">
+      <span class="index-row__n">01</span>
+      <span class="index-row__title">Everyday Collection</span>
+      <span class="index-row__meta">Presets · 9,99 €</span>
+      <span class="index-row__arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8L8 2M3.5 2H8V6.5" stroke="currentColor" stroke-width="1" fill="none"/></svg></span>
+    </a>
+    <a class="index-row" href="https://payhip.com/sircharlesvonbaptist">
+      <span class="index-row__n">02</span>
+      <span class="index-row__title">Preset Natural</span>
+      <span class="index-row__meta is-free" data-en="Free">Grátis</span>
+      <span class="index-row__arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8L8 2M3.5 2H8V6.5" stroke="currentColor" stroke-width="1" fill="none"/></svg></span>
+    </a>
+    <a class="index-row" href="../agora/">
+      <span class="index-row__n">03</span>
+      <span class="index-row__title">Honest Navigator Post Creator</span>
+      <span class="index-row__meta" data-en="In progress · waitlist">Em construção · lista de espera</span>
+      <span class="index-row__arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8L8 2M3.5 2H8V6.5" stroke="currentColor" stroke-width="1" fill="none"/></svg></span>
+    </a>
+    <div class="index-row" aria-disabled="true">
+      <span class="index-row__n">04</span>
+      <span class="index-row__title" data-en="Photography">Fotografia</span>
+      <span class="index-row__meta" data-en="Portfolio soon">Portfolio em breve</span>
+      <span class="index-row__arrow" aria-hidden="true"></span>
+    </div>
+    <a class="index-row" href="../agora/">
+      <span class="index-row__n">05</span>
+      <span class="index-row__title" data-en="This site">Este site</span>
+      <span class="index-row__meta" data-en="In progress">Em curso</span>
+      <span class="index-row__arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8L8 2M3.5 2H8V6.5" stroke="currentColor" stroke-width="1" fill="none"/></svg></span>
+    </a>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="cta-band">
+    <div>
+      <p class="cta-band__title" data-en="Want to follow along?">Queres acompanhar?</p>
+      <p class="cta-band__text" data-en="Get the Natural preset, free, and hear about what comes next.">Recebe o preset Natural, grátis, e ficas a par do que sai a seguir.</p>
+    </div>
+    <a class="btn" href="https://payhip.com/sircharlesvonbaptist" data-en="Get the Natural preset">Receber o preset Natural</a>
+  </div>
+  <div class="footer-meta">
+    <span>f/2.8 · 1/125 · ISO 400</span>
+    <a href="https://www.instagram.com/sircharlesvonbaptist/">@sircharlesvonbaptist</a>
+    <div class="lang-switch" role="group" aria-label="Idioma" data-en-label="Language">
+      <button type="button" data-lang="pt" aria-pressed="true">PT</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

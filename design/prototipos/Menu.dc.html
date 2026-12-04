@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Menu — quatro opções</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@300;400;500&family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#1C1B17}
+[style*="Fraunces"],.vd a{font-variation-settings:'SOFT' 0,'WONK' 0}
+.mn a{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#C4B49A;text-decoration:none;transition:color .2s,text-shadow .3s}
+.mn a:hover,.mn a[aria-current]{color:#EDE5D8}
+.mn a:focus-visible{outline:1px solid #C8A040;outline-offset:4px}
+.ext svg{opacity:0;transform:translate(-3px,3px);transition:opacity .2s,transform .2s}.ext:hover svg,.ext:focus-visible svg{opacity:1;transform:none}
+.va a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:10px;height:0.5px;background:#C8A040}
+.va a:not([aria-current])::after{content:"";position:absolute;left:0;right:100%;bottom:10px;height:0.5px;background:#A89880;transition:right .3s}.va a:not([aria-current]):hover::after{right:0}
+.vb .n{color:#A89880;font-variant-numeric:tabular-nums;margin-right:4px;transition:color .2s}.vb a:hover .n,.vb a[aria-current] .n{color:#C8A040}
+.vc a:hover{text-shadow:0 0 16px rgba(232,180,90,.75)}
+.vc a[aria-current]::after{content:"";position:absolute;left:50%;bottom:4px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#C8A040;box-shadow:0 0 8px 2px rgba(200,160,64,.6)}
+.vd a{font-family:'Fraunces',Georgia,serif}.vd a::after{content:"";position:absolute;left:0;right:100%;bottom:10px;height:0.5px;background:#C8A040;transition:right .3s}.vd a:hover::after,.vd a[aria-current]::after{right:0}
+@media (prefers-reduced-motion: reduce){.mn *{transition:none!important}}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1100px; box-sizing: border-box; padding: 72px 120px; background: #1C1B17; font-family: 'Anybody', sans-serif; font-weight: 300; color: #C4B49A; display: flex; flex-direction: column; gap: 40px">
+<header style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 11px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: #C8601A">Menu</span>
+<h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: 42px; line-height: 1.1; color: #EDE5D8">Quatro opções, sem parênteses nem pulse</h1>
+<p style="margin: 0; font-size: 14px; line-height: 1.7; color: #C4B49A; max-width: 760px">Em todas, a página actual é "Agora". A seta do link externo só aparece quando passas o rato por cima de Presets, por isso deixa de competir com o resto. Passa o rato pelos links.</p>
+</header>
+
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'Fraunces', Georgia, serif; font-size: 22px; color: #EDE5D8">A · Simples</span><span style="font-size: 13px; color: #A89880">Só texto. Uma linha âmbar fina marca a página actual, e no hover desenha-se uma linha da esquerda para a direita.</span></div>
+<nav class="mn va" aria-label="Opção A" style="display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; border: 0.5px solid rgba(200,186,168,0.14)">
+<span style="font-family: 'Fraunces', Georgia, serif; font-size: 22px; color: #EDE5D8">The Honest Navigator</span>
+<div style="display: flex; gap: 40px; font-size: 11px; font-weight: 400; letter-spacing: 0.10em; text-transform: uppercase">
+<a href="#" aria-current="page">Agora</a><a href="#">Projectos</a><a class="ext" href="#">Presets<svg aria-hidden="true" width="9" height="9" viewBox="0 0 10 10"><path d="M2 8L8 2M3.5 2H8V6.5" stroke="currentColor" stroke-width="1.1" fill="none"></path></svg></a>
+</div>
+</nav>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'Fraunces', Georgia, serif; font-size: 22px; color: #EDE5D8">B · Índice</span><span style="font-size: 13px; color: #A89880">Números editoriais, a lembrar a direcção "Índice". O número acende em âmbar na página actual e no hover.</span></div>
+<nav class="mn vb" aria-label="Opção B" style="display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; border: 0.5px solid rgba(200,186,168,0.14)">
+<span style="font-family: 'Fraunces', Georgia, serif; font-size: 22px; color: #EDE5D8">The Honest Navigator</span>
+<div style="display: flex; gap: 40px; font-size: 11px; font-weight: 400; letter-spacing: 0.10em; text-transform: uppercase">
+<a href="#" aria-current="page"><span class="n">01</span>Agora</a><a href="#"><span class="n">02</span>Projectos</a><a class="ext" href="#"><span class="n">03</span>Presets<svg aria-hidden="true" width="9" height="9" viewBox="0 0 10 10"><path d="M2 8L8 2M3.5 2H8V6.5" stroke="currentColor" stroke-width="1.1" fill="none"></path></svg></a>
+</div>
+</nav>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'Fraunces', Georgia, serif; font-size: 22px; color: #EDE5D8">C · Luz</span><span style="font-size: 13px; color: #A89880">A página actual tem um ponto de luz fixo por baixo, sem pulsar. No hover o texto ganha um brilho quente, como se a luz passasse por ele.</span></div>
+<nav class="mn vc" aria-label="Opção C" style="display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; border: 0.5px solid rgba(200,186,168,0.14)">
+<span style="font-family: 'Fraunces', Georgia, serif; font-size: 22px; color: #EDE5D8">The Honest Navigator</span>
+<div style="display: flex; gap: 40px; font-size: 11px; font-weight: 400; letter-spacing: 0.10em; text-transform: uppercase">
+<a href="#" aria-current="page">Agora</a><a href="#">Projectos</a><a class="ext" href="#">Presets<svg aria-hidden="true" width="9" height="9" viewBox="0 0 10 10"><path d="M2 8L8 2M3.5 2H8V6.5" stroke="currentColor" stroke-width="1.1" fill="none"></path></svg></a>
+</div>
+</nav>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'Fraunces', Georgia, serif; font-size: 22px; color: #EDE5D8">D · Editorial</span><span style="font-size: 13px; color: #A89880">Links na Fraunces, em minúsculas e maiores. Mais revista, menos interface. A linha âmbar marca a página actual e o hover.</span></div>
+<nav class="mn vd" aria-label="Opção D" style="display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; border: 0.5px solid rgba(200,186,168,0.14)">
+<span style="font-family: 'Fraunces', Georgia, serif; font-size: 22px; color: #EDE5D8">The Honest Navigator</span>
+<div style="display: flex; gap: 32px; font-size: 19px; font-weight: 300">
+<a href="#" aria-current="page">agora</a><a href="#">projectos</a><a class="ext" href="#">presets<svg aria-hidden="true" width="9" height="9" viewBox="0 0 10 10"><path d="M2 8L8 2M3.5 2H8V6.5" stroke="currentColor" stroke-width="1.1" fill="none"></path></svg></a>
+</div>
+</nav>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

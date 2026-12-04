@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Hero — Luz no cursor</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@300;400;500&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#1C1B17}
+a{color:#C4B49A}a:hover{color:#EDE5D8}
+.hn-btn:focus-visible,.hn-nav a:focus-visible{outline:1px solid #C8A040;outline-offset:4px}
+.hn-btn:hover{opacity:.85}
+.hn-ghost:hover{border-color:#8B7D6B;color:#EDE5D8}
+@keyframes hn-drift{0%{transform:translate(0,0)}50%{transform:translate(14px,-22px)}100%{transform:translate(0,0)}}
+.hn-dust{animation:hn-drift ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.hn-dust{animation:none}}
+</style>
+</helmet>
+<div onMouseMove="{{ onMove }}" onMouseLeave="{{ onLeave }}" style="width: 1440px; height: 900px; position: relative; overflow: hidden; box-sizing: border-box; padding: 40px 120px; display: flex; flex-direction: column; background: #1C1B17; font-family: 'Anybody', sans-serif; font-weight: 300; color: #C4B49A">
+
+<div aria-hidden="true" style="position: absolute; inset: 0; background: {{ pool }}; pointer-events: none"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none">
+<sc-for list="{{ dust }}" as="d" hint-placeholder-count="48">
+<span class="hn-dust" style="position: absolute; left: {{ d.x }}px; top: {{ d.y }}px; width: {{ d.s }}px; height: {{ d.s }}px; border-radius: 50%; background: #F5EDD0; opacity: {{ d.o }}; animation-duration: {{ d.dur }}s; animation-delay: -{{ d.del }}s"></span>
+</sc-for>
+</div>
+
+<nav class="hn-nav" aria-label="Principal" style="position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center">
+<a href="#" style="font-family: 'Awesome Serif', 'Instrument Serif', Georgia, serif; font-size: 22px; color: #EDE5D8; text-decoration: none">The Honest Navigator</a>
+<div style="display: flex; align-items: center; gap: 32px; font-size: 11px; font-weight: 400; letter-spacing: 0.10em; text-transform: uppercase">
+<a href="#" style="text-decoration: none">[ Agora ]</a>
+<a href="#" style="text-decoration: none">[ Projectos ]</a>
+<a href="https://payhip.com/sircharlesvonbaptist" style="text-decoration: none">[ Presets ] ↗</a>
+<button class="hn-ghost" type="button" aria-pressed="{{ lit }}" onClick="{{ toggle }}" style="min-height: 44px; padding: 0 18px; background: transparent; border: 0.5px solid rgba(200,186,168,0.14); color: #C4B49A; font-family: inherit; font-size: 11px; font-weight: 400; letter-spacing: 0.10em; text-transform: uppercase; cursor: pointer">{{ toggleLabel }}</button>
+</div>
+</nav>
+
+<main style="position: relative; flex-grow: 1">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 28px">
+<span style="font-size: 11px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: #C8601A">Developer &amp; criador de conteúdo</span>
+<h1 style="margin: 0; font-family: 'Awesome Serif', 'Instrument Serif', Georgia, serif; font-weight: 300; font-size: 168px; line-height: 0.95; letter-spacing: -0.015em; color: #3A3530">The Honest<br>Navigator</h1>
+<p style="margin: 0; max-width: 460px; font-size: 18px; line-height: 1.6; color: #5A5048">Não é um portfolio. É um lugar para documentar o processo.</p>
+</div>
+<div aria-hidden="true" style="position: absolute; top: -80px; bottom: -80px; left: -120px; right: -120px; padding: 80px 120px; display: flex; flex-direction: column; justify-content: center; gap: 28px; pointer-events: none; -webkit-mask-image: {{ mask }}; mask-image: {{ mask }}">
+<span style="font-size: 11px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: #C8601A">Developer &amp; criador de conteúdo</span>
+<span style="display: block; font-family: 'Awesome Serif', 'Instrument Serif', Georgia, serif; font-weight: 300; font-size: 168px; line-height: 0.95; letter-spacing: -0.015em; color: #EDE5D8; text-shadow: 0 0 40px rgba(200,160,64,0.35)">The Honest<br>Navigator</span>
+<span style="display: block; max-width: 460px; font-size: 18px; line-height: 1.6; color: #EDE5D8">Não é um portfolio. É um lugar para documentar o processo.</span>
+</div>
+</main>
+
+<footer style="position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; gap: 48px">
+<span style="font-size: 11px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: #8B7D6B">{{ hint }}</span>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 10px">
+<a class="hn-btn" href="https://payhip.com/sircharlesvonbaptist" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; background: #C8601A; color: #EDE5D8; text-decoration: none; font-size: 12px; font-weight: 400; letter-spacing: 0.10em; text-transform: uppercase">Receber o preset Natural ↗</a>
+<span style="font-size: 12px; color: #8B7D6B">Grátis, via Payhip</span>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"radius":{"editor":"range","default":320,"min":160,"max":560,"step":10,"unit":"px","section":"Luz"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { x: 520, y: 380, idle: true, lit: false };
+  }
+  componentDidMount() {
+    this.t0 = Date.now();
+    this.reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (this.reduce) return;
+    this.timer = setInterval(() => {
+      if (!this.state.idle || this.state.lit) return;
+      const t = (Date.now() - this.t0) / 1000;
+      this.setState({ x: 640 + Math.cos(t * 0.32) * 380, y: 440 + Math.sin(t * 0.47) * 170 });
+    }, 40);
+  }
+  componentWillUnmount() {
+    if (this.timer) clearInterval(this.timer);
+  }
+  renderVals() {
+    const r = this.props.radius ?? 320;
+    const x = this.state.x, y = this.state.y, lit = this.state.lit;
+    const dust = [];
+    for (let i = 0; i < 48; i++) {
+      const rx = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
+      const ry = Math.abs(Math.sin(i * 78.233) * 12345.6789) % 1;
+      const rs = Math.abs(Math.sin(i * 3.7) * 999.1) % 1;
+      const px = 40 + rx * 1360, py = 60 + ry * 780;
+      const d = Math.hypot(px - x, py - y);
+      const near = lit ? 0.5 : Math.max(0, 1 - d / (r * 1.2));
+      dust.push({ x: px.toFixed(0), y: py.toFixed(0), s: (1 + rs * 2.5).toFixed(1), o: (0.04 + near * 0.75).toFixed(3), dur: (9 + rs * 10).toFixed(1), del: (rx * 12).toFixed(1) });
+    }
+    const pool = lit
+      ? 'radial-gradient(ellipse 80% 70% at 35% 35%, rgba(200,160,64,0.16), rgba(200,96,26,0.05) 50%, transparent 80%)'
+      : 'radial-gradient(circle ' + (r * 1.6) + 'px at ' + x + 'px ' + y + 'px, rgba(200,160,64,0.20), rgba(200,96,26,0.06) 45%, transparent 75%)';
+    const mx = x, my = y - 4;
+    const mask = lit ? 'none' : 'radial-gradient(circle ' + r + 'px at ' + mx + 'px ' + my + 'px, #000 0%, rgba(0,0,0,0.85) 40%, transparent 100%)';
+    return {
+      onMove: (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const k = 1440 / rect.width;
+        this.setState({ x: (e.clientX - rect.left) * k, y: (e.clientY - rect.top) * k, idle: false });
+      },
+      onLeave: () => { this.t0 = Date.now(); this.setState({ idle: true }); },
+      toggle: () => this.setState({ lit: !this.state.lit }),
+      lit: lit ? 'true' : 'false',
+      toggleLabel: lit ? 'Apagar a luz' : 'Acender a luz',
+      hint: lit ? 'Luz acesa' : 'Move o cursor',
+      pool: pool,
+      mask: mask,
+      dust: dust
+    };
+  }
+}
+</script>
+</body>
+</html>

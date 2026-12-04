@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System — The Honest Navigator</title>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@300;400;500&family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS
+   The Honest Navigator — v1.5
+   v1.3 (Nov 2026): fonte display passa de Awesome Serif
+   (comercial, sem licença web) para Fraunces afinada (OFL).
+   v1.4 (Nov 2026): botões com "light chase" no hover (substitui a
+   v1.2 perdida), .btn-hero e .btn-form.
+   v1.5 (Dez 2026): regra de formas (o que se clica é cápsula, o que se
+   lê ou vê é recto); menu em pill de vidro com cápsula deslizante,
+   páginas numeradas como fotogramas; saem os parênteses [ ] e o pulse
+   do menu.
+═══════════════════════════════════════════ */
+:root {
+  /* ── Backgrounds ── */
+  --color-bg:           #1C1B17;
+  --color-bg-surface:   #222018;
+
+  /* ── Text (testado WCAG sobre --color-bg) ──
+     strong  13.79:1  AAA  ✓
+     base     8.49:1  AA   ✓
+     mid      4.30:1  large text only (18px+)
+  */
+  --color-text-strong:  #EDE5D8;
+  --color-text-base:    #C4B49A;
+  --color-text-mid:     #8B7D6B;
+
+  /* ── Accents ──
+     orange  4.22:1  large text only — usar em labels uppercase
+     sage    5.92:1  AA ✓
+     amber   —       decorativo / large text
+     forest  —       fundo alternativo / decorativo
+  */
+  --color-orange:       #C8601A;
+  --color-sage:         #909C78;
+  --color-amber:        #C8A040;
+  --color-forest:       #1E2818;
+
+  /* ── Decorativo — NUNCA para texto ──
+     Usar apenas em bordas, linhas, e elementos não-textuais
+  */
+  --color-dim:          #5A5048;
+  --color-faint:        #3A3530;
+  --color-ghost:        #2A2520;
+
+  /* ── Bordas ── */
+  --color-border:       rgba(200,186,168,0.08);
+  --color-border-mid:   rgba(200,186,168,0.14);
+
+  /* ── Tipografia ── */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-ui:      'Anybody', sans-serif;
+
+  /* Fraunces afinada: sem formas tortas (WONK 0) e sem arredondamento (SOFT 0).
+     Aplicado no body; a Anybody ignora estes eixos.
+     Tamanho óptico (opsz 9–144) fica automático: engrossa em tamanhos pequenos,
+     ganha contraste nos grandes. */
+  --font-display-axes: 'SOFT' 0, 'WONK' 0;
+  --weight-display-hero: 250;   /* hero e H1 */
+  --weight-display:      300;   /* restantes títulos */
+
+  /* ── Escala tipográfica ── */
+  --text-2xs:  10px;
+  --text-xs:   11px;
+  --text-sm:   12px;
+  --text-base: 14px;
+  --text-md:   18px;
+  --text-lg:   28px;
+  --text-xl:   42px;
+  --text-2xl:  64px;
+  --text-3xl:  96px;
+
+  /* ── Espaçamento ── */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  32px;
+  --space-7:  48px;
+  --space-8:  64px;
+  --space-9:  96px;
+
+  /* ── Letter spacing ── */
+  --tracking-wide:    0.06em;
+  --tracking-wider:   0.10em;
+  --tracking-widest:  0.14em;
+
+  /* ── Line height ── */
+  --leading-tight:   1.1;
+  --leading-snug:    1.4;
+  --leading-normal:  1.7;
+  --leading-loose:   1.9;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-bg);
+  color: var(--color-text-base);
+  font-family: var(--font-ui);
+  font-weight: 300;
+  font-variation-settings: var(--font-display-axes);
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+}
+
+/* ── DS Shell ── */
+.ds-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(28,27,23,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 0.5px solid var(--color-border);
+  padding: 1.2rem 3rem;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.ds-nav-brand {
+  font-family: var(--font-display);
+  font-size: 20px; font-weight: 300;
+  color: var(--color-text-strong);
+}
+.ds-nav-meta {
+  font-size: var(--text-2xs); font-weight: 400;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase; color: var(--color-dim);
+}
+.ds-nav-links { display: flex; gap: 2rem; list-style: none; }
+.ds-nav-links a {
+  font-size: var(--text-2xs); letter-spacing: var(--tracking-wider);
+  text-transform: uppercase; text-decoration: none;
+  color: var(--color-dim); transition: color 0.2s;
+}
+.ds-nav-links a:hover { color: var(--color-text-mid); }
+
+.ds-page { max-width: 920px; margin: 0 auto; padding: 5rem 3rem 10rem; }
+.ds-section { margin-bottom: var(--space-9); }
+
+.ds-section-header {
+  display: flex; align-items: center;
+  gap: var(--space-4); margin-bottom: var(--space-7);
+  padding-bottom: var(--space-4);
+  border-bottom: 0.5px solid var(--color-border);
+}
+.ds-section-num {
+  font-family: var(--font-display);
+  font-size: 13px; font-weight: 300;
+  color: var(--color-dim); font-style: normal;
+}
+.ds-section-title {
+  font-size: var(--text-2xs); font-weight: 400;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase; color: var(--color-orange);
+}
+
+.ds-label {
+  display: block;
+  font-size: var(--text-2xs); font-weight: 400;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase; color: var(--color-text-mid);
+  margin-bottom: var(--space-4);
+}
+.ds-token {
+  display: block;
+  font-size: 11px; font-weight: 300;
+  color: var(--color-text-mid); letter-spacing: 0.02em;
+  font-family: 'Courier New', monospace;
+  margin-top: 3px;
+}
+.ds-caption {
+  font-size: 11px; color: var(--color-text-base);
+  margin-top: var(--space-2); letter-spacing: 0.02em;
+  line-height: 1.6;
+}
+.ds-rule { height: 0.5px; background: var(--color-border); margin: var(--space-5) 0; }
+
+/* ── Badges ── */
+.badge {
+  display: inline-block;
+  font-size: 9px; font-weight: 400;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 2px 6px;
+  border: 0.5px solid;
+}
+.badge-pass  { color: #7A9A78; border-color: rgba(122,154,120,0.3); }
+.badge-large { color: #C8A040; border-color: rgba(200,160,64,0.3); }
+.badge-deco  { color: #5A5048; border-color: rgba(90,80,72,0.3); }
+
+/* ══════════════════════════════════════
+   1. CORES
+══════════════════════════════════════ */
+.palette-family { margin-bottom: var(--space-7); }
+.palette-family-label {
+  font-size: var(--text-2xs); letter-spacing: var(--tracking-widest);
+  text-transform: uppercase; color: var(--color-text-mid);
+  margin-bottom: var(--space-4); display: block;
+}
+.palette-strip {
+  display: flex; gap: 0;
+  border: 0.5px solid var(--color-border);
+  overflow: hidden;
+  margin-bottom: var(--space-3);
+}
+.palette-strip-swatch { flex: 1; height: 48px; }
+
+.colour-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-4);
+}
+.colour-swatch { }
+.colour-block {
+  height: 56px;
+  border: 0.5px solid var(--color-border);
+  margin-bottom: var(--space-3);
+}
+.colour-name {
+  font-size: 11px; font-weight: 400;
+  color: var(--color-text-mid); margin-bottom: 3px;
+}
+
+/* ══════════════════════════════════════
+   2. TIPOGRAFIA
+══════════════════════════════════════ */
+.type-specimen { margin-bottom: var(--space-7); }
+.type-meta {
+  display: flex; gap: var(--space-4); align-items: baseline;
+  flex-wrap: wrap;
+  margin-bottom: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 0.5px solid var(--color-border);
+}
+.type-role { font-size: 11px; color: var(--color-text-base); }
+
+/* ══════════════════════════════════════
+   3. ESPAÇAMENTO
+══════════════════════════════════════ */
+.spacing-row {
+  display: flex; align-items: center;
+  gap: var(--space-5); padding: 6px 0;
+  border-bottom: 0.5px solid var(--color-border);
+}
+.spacing-bar { background: var(--color-orange); opacity: 0.5; height: 3px; flex-shrink: 0; }
+.spacing-info { display: flex; gap: var(--space-4); }
+.spacing-name { font-size: 11px; color: var(--color-text-base); width: 70px; }
+.spacing-px   { font-family: monospace; font-size: 11px; color: var(--color-text-base); width: 36px; }
+.spacing-var  { font-family: monospace; font-size: 11px; color: var(--color-text-mid); }
+
+/* ══════════════════════════════════════
+   4. COMPONENTES
+══════════════════════════════════════ */
+.component-block { margin-bottom: var(--space-7); }
+.component-demo {
+  padding: var(--space-5);
+  border: 0.5px solid var(--color-border);
+  margin-bottom: var(--space-3);
+}
+.component-row { display: flex; flex-wrap: wrap; gap: var(--space-5); align-items: flex-start; }
+
+/* Base partilhada pelos três botões com light chase */
+.btn-primary, .btn-ghost, .btn-hero, .btn-form {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 1.4rem;
+  font-family: var(--font-ui); font-size: 11px; font-weight: 400;
+  letter-spacing: var(--tracking-wider); text-transform: uppercase;
+  text-decoration: none; cursor: pointer; border-radius: 999px;
+}
+.btn-primary { background: var(--color-orange); border: none; color: var(--color-text-strong); }
+.btn-hero    { background: var(--color-orange); border: none; color: var(--color-text-strong);
+               min-height: 56px; padding: 0 2.25rem; font-size: 12px; }
+.btn-ghost   { background: transparent; border: 0.5px solid var(--color-border-mid);
+               color: var(--color-text-base); transition: border-color 0.2s, color 0.2s; }
+.btn-ghost:hover { border-color: var(--color-text-mid); color: var(--color-text-strong); }
+
+/* Light chase: luz âmbar → creme a correr no sentido dos ponteiros à volta do botão */
+@property --chase-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.btn-primary, .btn-ghost, .btn-hero { transition: box-shadow 0.3s; }
+.btn-primary::before, .btn-ghost::before, .btn-hero::before {
+  content: ""; position: absolute; inset: -2px; padding: 2px; pointer-events: none;
+  border-radius: inherit;
+  background: conic-gradient(from var(--chase-angle),
+              transparent 0 62%, var(--color-amber) 80%, #F5EDD0 90%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity 0.3s;
+}
+.btn-primary:hover, .btn-primary:focus-visible,
+.btn-hero:hover, .btn-hero:focus-visible { box-shadow: 0 0 28px rgba(200,160,64,0.28); }
+.btn-primary:hover::before, .btn-primary:focus-visible::before,
+.btn-ghost:hover::before, .btn-ghost:focus-visible::before,
+.btn-hero:hover::before, .btn-hero:focus-visible::before {
+  opacity: 1; animation: chase 1.8s linear infinite;
+}
+@keyframes chase { to { --chase-angle: 360deg; } }
+
+/* Botão de formulário: estático, sem light chase (cosido ao input) */
+.btn-form { background: var(--color-orange); border: none; color: var(--color-text-strong); transition: opacity 0.2s; }
+.btn-form:hover { opacity: 0.85; }
+
+.btn-primary:focus-visible, .btn-ghost:focus-visible, .btn-hero:focus-visible, .btn-form:focus-visible,
+.nav-pill a:focus-visible { outline: 1px solid var(--color-amber); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary::before, .btn-ghost::before, .btn-hero::before { animation: none; }
+  .pulse-ring { animation: none; }
+  .nav-pill-ind, .nav-pill a, .nav-pill .n { transition: none; }
+}
+
+.ds-input {
+  background: transparent;
+  border: 0.5px solid var(--color-border-mid); border-right: none;
+  border-radius: 999px 0 0 999px; min-height: 44px;
+  padding: 0 1.25rem;
+  font-family: var(--font-ui); font-size: 12px; font-weight: 300;
+  color: var(--color-text-mid); width: 220px;
+  letter-spacing: 0.03em; outline: none;
+  transition: border-color 0.2s;
+}
+.ds-input::placeholder { color: var(--color-ghost); }
+.ds-input:focus { border-color: var(--color-text-mid); }
+.ds-input + .btn-form { border-radius: 0 999px 999px 0; }
+
+.nav-demo {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.2rem 2rem;
+  border: 0.5px solid var(--color-border);
+  background: radial-gradient(ellipse 50% 120% at 70% 0%, rgba(200,160,64,0.18), transparent 70%);
+}
+/* Menu em pill de vidro */
+.nav-pill {
+  position: relative; display: inline-flex; align-items: center; padding: 4px; border-radius: 999px;
+  background: rgba(34,32,24,0.30);
+  -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+  border: 0.5px solid rgba(237,229,216,0.12);
+  box-shadow: inset 0 1px 0 rgba(255,245,225,0.10), 0 4px 16px rgba(0,0,0,0.22);
+}
+.nav-pill a {
+  position: relative; z-index: 2; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  height: 40px; padding: 0 18px; border-radius: 999px; line-height: 1;
+  font-size: var(--text-xs); font-weight: 400; letter-spacing: var(--tracking-wider); text-transform: uppercase;
+  color: var(--color-text-base); text-decoration: none; transition: color 0.25s;
+}
+.nav-pill a:hover, .nav-pill a[aria-current] { color: var(--color-text-strong); }
+.nav-pill .n { font-size: var(--text-2xs); color: #A89880; font-variant-numeric: tabular-nums; transition: color 0.25s; }
+.nav-pill a:hover .n, .nav-pill a[aria-current] .n { color: var(--color-amber); }
+.nav-pill .ext { margin-left: 8px; }
+.nav-pill .ext svg { opacity: 0; transform: translate(-3px,3px); transition: opacity 0.2s, transform 0.2s; }
+.nav-pill .ext:hover svg, .nav-pill .ext:focus-visible svg { opacity: 1; transform: none; }
+/* Cápsula: marca a página actual e desliza até ao link em hover/foco (posição via JS) */
+.nav-pill-ind {
+  position: absolute; z-index: 1; top: 4px; height: 40px; border-radius: 999px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(237,229,216,0.16), rgba(232,190,120,0.08));
+  border: 0.5px solid rgba(237,229,216,0.2);
+  box-shadow: inset 0 1px 0 rgba(255,245,225,0.2), 0 0 20px rgba(200,160,64,0.18);
+  transition: left 0.5s cubic-bezier(.3,1.35,.5,1), width 0.5s cubic-bezier(.3,1.35,.5,1), opacity 0.25s;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .nav-pill { background: var(--color-bg-surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+.nav-demo-handle {
+  font-size: 11px; font-weight: 400;
+  letter-spacing: var(--tracking-wider); text-transform: uppercase;
+  color: var(--color-dim);
+}
+
+
+.pulse-dot { position: relative; width: 7px; height: 7px; flex-shrink: 0; display: inline-block; vertical-align: middle; margin-right: 10px; }
+.pulse-core { width: 7px; height: 7px; border-radius: 50%; background: var(--color-orange); display: block; }
+.pulse-ring {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 7px; height: 7px; border-radius: 50%;
+  border: 1.5px solid var(--color-orange);
+  animation: pulse 2.4s ease-out infinite;
+}
+@keyframes pulse {
+  0%   { transform: translate(-50%,-50%) scale(1); opacity: 0.8; }
+  100% { transform: translate(-50%,-50%) scale(3.4); opacity: 0; }
+}
+
+/* ══════════════════════════════════════
+   5. PADRÕES
+══════════════════════════════════════ */
+.pattern-demo {
+  border: 0.5px solid var(--color-border);
+  padding: var(--space-6);
+  margin-bottom: var(--space-3);
+}
+.section-meta-demo {
+  display: flex; align-items: center;
+  gap: var(--space-4); margin-bottom: var(--space-5);
+}
+.section-meta-tag {
+  font-size: var(--text-2xs); font-weight: 400;
+  letter-spacing: var(--tracking-widest); text-transform: uppercase;
+  color: var(--color-orange); white-space: nowrap;
+}
+.section-meta-rule { flex: 1; height: 0.5px; background: var(--color-border); }
+
+</style>
+</head>
+<body>
+
+<nav class="ds-nav">
+  <div style="display:flex;align-items:baseline;gap:16px;">
+    <span class="ds-nav-brand">The Honest Navigator</span>
+    <span class="ds-nav-meta">Design System — v1.5</span>
+  </div>
+  <ul class="ds-nav-links">
+    <li><a href="#colours">Cores</a></li>
+    <li><a href="#typography">Tipografia</a></li>
+    <li><a href="#spacing">Espaçamento</a></li>
+    <li><a href="#components">Componentes</a></li>
+    <li><a href="#patterns">Padrões</a></li>
+  </ul>
+</nav>
+
+<div class="ds-page">
+
+  <!-- ══ 1. CORES ══ -->
+  <section class="ds-section" id="colours">
+    <div class="ds-section-header">
+      <span class="ds-section-num">01</span>
+      <span class="ds-section-title">Cores</span>
+    </div>
+
+    <!-- Palette overview strip -->
+    <span class="ds-label">Visão geral da paleta</span>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:0.5px solid var(--color-border);overflow:hidden;margin-bottom:var(--space-7);">
+      <div style="display:flex;flex-direction:column;">
+        <div style="height:32px;background:#1C1B17;"></div>
+        <div style="height:32px;background:#3A3530;"></div>
+        <div style="height:32px;background:#635850;"></div>
+        <div style="height:32px;background:#8B7D6B;"></div>
+        <div style="height:32px;background:#A89880;"></div>
+        <div style="height:32px;background:#C4B49A;"></div>
+        <div style="height:32px;background:#D8CCBA;"></div>
+        <div style="height:32px;background:#EDE5D8;"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;">
+        <div style="height:32px;background:#3C1A08;"></div>
+        <div style="height:32px;background:#7A3010;"></div>
+        <div style="height:32px;background:#B04818;"></div>
+        <div style="height:32px;background:#C8601A;"></div>
+        <div style="height:32px;background:#D87030;"></div>
+        <div style="height:32px;background:#E09070;"></div>
+        <div style="height:32px;background:#EEB898;"></div>
+        <div style="height:32px;background:#F5D8C0;"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;">
+        <div style="height:32px;background:#382E10;"></div>
+        <div style="height:32px;background:#685028;"></div>
+        <div style="height:32px;background:#9A7828;"></div>
+        <div style="height:32px;background:#C8A040;"></div>
+        <div style="height:32px;background:#D4B860;"></div>
+        <div style="height:32px;background:#E0CA88;"></div>
+        <div style="height:32px;background:#ECDCAC;"></div>
+        <div style="height:32px;background:#F5EDD0;"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;">
+        <div style="height:32px;background:#282C20;"></div>
+        <div style="height:32px;background:#404838;"></div>
+        <div style="height:32px;background:#5C6448;"></div>
+        <div style="height:32px;background:#7A8460;"></div>
+        <div style="height:32px;background:#909C78;"></div>
+        <div style="height:32px;background:#A8B490;"></div>
+        <div style="height:32px;background:#C4CEB0;"></div>
+        <div style="height:32px;background:#DDE4D0;"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;">
+        <div style="height:32px;background:#101810;"></div>
+        <div style="height:32px;background:#182018;"></div>
+        <div style="height:32px;background:#1E2818;"></div>
+        <div style="height:32px;background:#2C3C2C;"></div>
+        <div style="height:32px;background:#405040;"></div>
+        <div style="height:32px;background:#607060;"></div>
+        <div style="height:32px;background:#8A9E8A;"></div>
+        <div style="height:32px;background:#AABCAA;"></div>
+      </div>
+    </div>
+
+    <!-- Semantic tokens -->
+    <span class="ds-label">Tokens semânticos — Fundos</span>
+    <div class="colour-grid" style="margin-bottom:var(--space-7);">
+      <div class="colour-swatch">
+        <div class="colour-block" style="background:#1C1B17;"></div>
+        <span class="colour-name">Background</span>
+        <span class="ds-token">--color-bg</span>
+        <span class="ds-token">#1C1B17</span>
+      </div>
+      <div class="colour-swatch">
+        <div class="colour-block" style="background:#222018;"></div>
+        <span class="colour-name">Surface</span>
+        <span class="ds-token">--color-bg-surface</span>
+        <span class="ds-token">#222018</span>
+      </div>
+      <div class="colour-swatch">
+        <div class="colour-block" style="background:#1E2818;"></div>
+        <span class="colour-name">Forest</span>
+        <span class="ds-token">--color-forest</span>
+        <span class="ds-token">#1E2818</span>
+        <span class="ds-caption">Fundo alternativo escuro esverdeado</span>
+      </div>
+    </div>
+
+    <span class="ds-label">Tokens semânticos — Texto</span>
+    <div class="colour-grid" style="margin-bottom:var(--space-3);">
+      <div class="colour-swatch">
+        <div class="colour-block" style="background:#EDE5D8;"></div>
+        <span class="colour-name">Text Strong</span>
+        <span class="ds-token">--color-text-strong</span>
+        <span class="ds-token">#EDE5D8</span>
+        <div style="margin-top:6px;"><span class="badge badge-pass">13.79:1 — AAA</span></div>
+      </div>
+      <div class="colour-swatch">
+        <div class="colour-block" style="background:#C4B49A;"></div>
+        <span class="colour-name">Text Base</span>
+        <span class="ds-token">--color-text-base</span>
+        <span class="ds-token">#C4B49A</span>
+        <div style="margin-top:6px;"><span class="badge badge-pass">8.49:1 — AA</span></div>
+      </div>
+      <div class="colour-swatch">
+        <div class="colour-block" style="background:#8B7D6B;"></div>
+        <span class="colour-name">Text Mid</span>
+        <span class="ds-token">--color-text-mid</span>
+        <span class="ds-token">#8B7D6B</span>
+        <div style="margin-top:6px;"><span class="badge badge-large">4.30:1 — large só</span></div>
+      </div>
+    </div>
+    <p class="ds-caption" style="margin-bottom:var(--space-7);">Text Mid apenas em texto ≥ 18px regular ou ≥ 14px bold.</p>
+
+    <span class="ds-label">Tokens semânticos — Accents</span>
+    <div class="colour-grid" style="margin-bottom:var(--space-3);">
+      <div class="colour-swatch">
+        <div class="colour-block" style="background:#C8601A;"></div>
+        <span class="colour-name">Orange</span>
+        <span class="ds-token">--color-orange</span>
+        <span class="ds-token">#C8601A</span>
+        <div style="margin-top:6px;"><span class="badge badge-large">4.22:1 — large só</span></div>
+      </div>
+      <div class="colour-swatch">
+        <div class="colour-block" style="background:#909C78;"></div>
+        <span class="colour-name">Sage</span>
+        <span class="ds-token">--color-sage</span>
+        <span class="ds-token">#909C78</span>
+        <div style="margin-top:6px;"><span class="badge badge-pass">5.92:1 — AA</span></div>
+      </div>
+      <div class="colour-swatch">
+        <div class="colour-block" style="background:#C8A040;"></div>
+        <span class="colour-name">Amber</span>
+        <span class="ds-token">--color-amber</span>
+        <span class="ds-token">#C8A040</span>
+        <div style="margin-top:6px;"><span class="badge badge-large">large / decorativo</span></div>
+      </div>
+    </div>
+    <p class="ds-caption" style="margin-bottom:var(--space-7);">Orange: labels uppercase, bordas accent, elementos gráficos. Sage: texto AA seguro. Amber: decorativo e large text.</p>
+
+    <span class="ds-label">Decorativo — Nunca usar para texto</span>
+    <div class="colour-grid">
+      <div class="colour-swatch">
+        <div class="colour-block" style="background:#5A5048;"></div>
+        <span class="colour-name">Dim</span>
+        <span class="ds-token">--color-dim</span>
+        <span class="ds-token">#5A5048</span>
+        <div style="margin-top:6px;"><span class="badge badge-deco">2.20:1 — deco only</span></div>
+      </div>
+      <div class="colour-swatch">
+        <div class="colour-block" style="background:#3A3530;"></div>
+        <span class="colour-name">Faint</span>
+        <span class="ds-token">--color-faint</span>
+        <span class="ds-token">#3A3530</span>
+        <div style="margin-top:6px;"><span class="badge badge-deco">1.42:1 — deco only</span></div>
+      </div>
+      <div class="colour-swatch">
+        <div class="colour-block" style="background:#2A2520;"></div>
+        <span class="colour-name">Ghost</span>
+        <span class="ds-token">--color-ghost</span>
+        <span class="ds-token">#2A2520</span>
+        <div style="margin-top:6px;"><span class="badge badge-deco">1.14:1 — deco only</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 2. TIPOGRAFIA ══ -->
+  <section class="ds-section" id="typography">
+    <div class="ds-section-header">
+      <span class="ds-section-num">02</span>
+      <span class="ds-section-title">Tipografia</span>
+    </div>
+
+    <span class="ds-label" style="margin-bottom:var(--space-5);">Famílias</span>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);margin-bottom:var(--space-4);">
+      <div style="padding:var(--space-5);border:0.5px solid var(--color-border);">
+        <span class="ds-token" style="margin-bottom:var(--space-3);">--font-display — Fraunces (afinada)</span>
+        <div style="font-family:var(--font-display);font-size:34px;font-weight:300;color:var(--color-text-strong);line-height:1.1;margin-top:var(--space-3);">Fraunces</div>
+        <div style="font-size:12px;color:var(--color-text-base);margin-top:8px;">Display, títulos, destaque editorial. Variable font — peso 100–900, tamanho óptico 9–144 automático. Sempre com SOFT 0 e WONK 0 (sem formas tortas nem arredondadas). Hero e H1 a peso 250.</div>
+      </div>
+      <div style="padding:var(--space-5);border:0.5px solid var(--color-border);">
+        <span class="ds-token" style="margin-bottom:var(--space-3);">--font-ui — Anybody</span>
+        <div style="font-family:'Anybody',sans-serif;font-size:34px;font-weight:300;color:var(--color-text-strong);line-height:1.1;margin-top:var(--space-3);">Anybody</div>
+        <div style="font-size:12px;color:var(--color-text-base);margin-top:8px;">Labels, navegação, corpo, UI. Variable font — weight 100–900.</div>
+      </div>
+    </div>
+    <p class="ds-caption" style="margin-bottom:var(--space-7);">Licenças: Fraunces e Anybody estão sob SIL Open Font License (Google Fonts), livres para uso comercial e web. A Awesome Serif (v1.1–v1.2) foi retirada por ser comercial e exigir licença web à parte.</p>
+
+    <span class="ds-label">Display — Fraunces</span>
+    <div class="type-specimen">
+      <div class="type-meta">
+        <span class="type-role">3XL — Hero</span>
+        <span class="ds-token">96px / weight 250 / leading 1.1</span>
+      </div>
+      <div style="font-family:var(--font-display);font-size:96px;font-weight:250;color:var(--color-text-strong);line-height:1.1;letter-spacing:-0.01em;">Navigator</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-meta">
+        <span class="type-role">2XL — Título de página</span>
+        <span class="ds-token">64px / weight 250 / leading 1.1</span>
+      </div>
+      <div style="font-family:var(--font-display);font-size:64px;font-weight:250;color:var(--color-text-strong);line-height:1.1;">The Honest Navigator</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-meta">
+        <span class="type-role">XL — Título de secção</span>
+        <span class="ds-token">42px / weight 300 / leading 1.1</span>
+      </div>
+      <div style="font-family:var(--font-display);font-size:42px;font-weight:300;color:var(--color-text-strong);line-height:1.1;">Em transição</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-meta">
+        <span class="type-role">LG — Subtítulo</span>
+        <span class="ds-token">28px / weight 300 / leading 1.3</span>
+      </div>
+      <div style="font-family:var(--font-display);font-size:28px;font-weight:300;color:var(--color-text-strong);line-height:1.3;">Lightroom + Figma</div>
+    </div>
+
+    <div class="ds-rule"></div>
+
+    <span class="ds-label">UI — Anybody</span>
+    <div class="type-specimen">
+      <div class="type-meta">
+        <span class="type-role">Label / Tag</span>
+        <span class="ds-token">10px / weight 400 / uppercase / tracking 0.14em / color-orange</span>
+        <span class="badge badge-large">usar ≥ 18px para AA</span>
+      </div>
+      <div style="font-family:'Anybody',sans-serif;font-size:10px;font-weight:400;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-orange);">A construir agora</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-meta">
+        <span class="type-role">Navegação</span>
+        <span class="ds-token">11px / weight 400 / uppercase / tracking 0.10em / color-text-mid</span>
+      </div>
+      <div style="font-family:'Anybody',sans-serif;font-size:11px;font-weight:400;letter-spacing:0.10em;text-transform:uppercase;color:var(--color-text-mid);">Agora — Projectos — Arquivo — Contacto</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-meta">
+        <span class="type-role">Corpo</span>
+        <span class="ds-token">14px / weight 300 / leading 1.9 / color-text-base</span>
+        <span class="badge badge-pass">8.49:1 — AA</span>
+      </div>
+      <div style="font-family:'Anybody',sans-serif;font-size:14px;font-weight:300;line-height:1.9;color:var(--color-text-base);max-width:520px;">A marca existia. O brand guide, as cores, a voz — tudo isso estava definido há meses. Faltava o sítio onde isso se tornasse real para quem chegasse de fora. Não é um portfolio. É um lugar para documentar o processo.</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-meta">
+        <span class="type-role">Small / Caption</span>
+        <span class="ds-token">12px / weight 300 / leading 1.7 / color-text-base</span>
+      </div>
+      <div style="font-family:'Anybody',sans-serif;font-size:12px;font-weight:300;line-height:1.7;color:var(--color-text-base);">Actualizado: Maio 2026 — @sircharlesvonbaptist</div>
+    </div>
+  </section>
+
+  <!-- ══ 3. ESPAÇAMENTO ══ -->
+  <section class="ds-section" id="spacing">
+    <div class="ds-section-header">
+      <span class="ds-section-num">03</span>
+      <span class="ds-section-title">Espaçamento</span>
+    </div>
+    <div style="max-width:600px;">
+      <div class="spacing-row"><div class="spacing-bar" style="width:4px;"></div><div class="spacing-info"><span class="spacing-name">Space 1</span><span class="spacing-px">4px</span><span class="spacing-var">--space-1</span></div></div>
+      <div class="spacing-row"><div class="spacing-bar" style="width:8px;"></div><div class="spacing-info"><span class="spacing-name">Space 2</span><span class="spacing-px">8px</span><span class="spacing-var">--space-2</span></div></div>
+      <div class="spacing-row"><div class="spacing-bar" style="width:12px;"></div><div class="spacing-info"><span class="spacing-name">Space 3</span><span class="spacing-px">12px</span><span class="spacing-var">--space-3</span></div></div>
+      <div class="spacing-row"><div class="spacing-bar" style="width:16px;"></div><div class="spacing-info"><span class="spacing-name">Space 4</span><span class="spacing-px">16px</span><span class="spacing-var">--space-4</span></div></div>
+      <div class="spacing-row"><div class="spacing-bar" style="width:24px;"></div><div class="spacing-info"><span class="spacing-name">Space 5</span><span class="spacing-px">24px</span><span class="spacing-var">--space-5</span></div></div>
+      <div class="spacing-row"><div class="spacing-bar" style="width:32px;"></div><div class="spacing-info"><span class="spacing-name">Space 6</span><span class="spacing-px">32px</span><span class="spacing-var">--space-6</span></div></div>
+      <div class="spacing-row"><div class="spacing-bar" style="width:48px;"></div><div class="spacing-info"><span class="spacing-name">Space 7</span><span class="spacing-px">48px</span><span class="spacing-var">--space-7</span></div></div>
+      <div class="spacing-row"><div class="spacing-bar" style="width:64px;"></div><div class="spacing-info"><span class="spacing-name">Space 8</span><span class="spacing-px">64px</span><span class="spacing-var">--space-8</span></div></div>
+      <div class="spacing-row"><div class="spacing-bar" style="width:96px;"></div><div class="spacing-info"><span class="spacing-name">Space 9</span><span class="spacing-px">96px</span><span class="spacing-var">--space-9</span></div></div>
+    </div>
+  </section>
+
+  <!-- ══ 4. COMPONENTES ══ -->
+  <section class="ds-section" id="components">
+    <div class="ds-section-header">
+      <span class="ds-section-num">04</span>
+      <span class="ds-section-title">Componentes</span>
+    </div>
+
+    <div class="component-block">
+      <span class="ds-label">Navegação</span>
+      <div class="component-demo">
+        <div class="nav-demo">
+          <span style="font-family:var(--font-display);font-size:22px;font-weight:300;color:var(--color-text-strong);">The Honest Navigator</span>
+          <nav class="nav-pill" aria-label="Principal">
+            <span class="nav-pill-ind" aria-hidden="true" style="left:4px;width:112px;"></span>
+            <a href="#" aria-current="page" style="width:112px;padding:0;"><span class="n">01</span>Agora</a>
+            <a href="#" style="width:132px;padding:0;"><span class="n">02</span>Projectos</a>
+            <a class="ext" href="#" style="width:104px;padding:0;">Presets<svg aria-hidden="true" width="9" height="9" viewBox="0 0 10 10"><path d="M2 8L8 2M3.5 2H8V6.5" stroke="currentColor" stroke-width="1.1" fill="none"/></svg></a>
+          </nav>
+        </div>
+      </div>
+      <p class="ds-caption">Pill de vidro (blur 18px, transparência 30%), única peça de vidro do site. A página actual fica numa cápsula de vidro com tom quente que desliza, com uma pequena mola, até ao link em hover ou foco; na home não há cápsula em repouso. Um reflexo de luz segue o cursor dentro do vidro. Páginas do site numeradas como fotogramas (01, 02…); links externos sem número, e a seta em SVG só aparece em hover/foco. Sem parênteses, sem pulse, sem divisores. Com transparência reduzida, o vidro passa a sólido (--color-bg-surface).</p>
+    </div>
+
+    <div class="component-block">
+      <span class="ds-label">Botões</span>
+      <div class="component-demo">
+        <div class="component-row">
+          <div>
+            <button class="btn-hero">Receber o preset Natural</button>
+            <p class="ds-caption" style="margin-top:8px;">Hero — .btn-hero</p>
+          </div>
+          <div>
+            <button class="btn-primary">Acompanhar</button>
+            <p class="ds-caption" style="margin-top:8px;">Primary — .btn-primary</p>
+          </div>
+          <div>
+            <button class="btn-ghost">Ver mais</button>
+            <p class="ds-caption" style="margin-top:8px;">Ghost — .btn-ghost</p>
+          </div>
+        </div>
+      </div>
+      <p class="ds-caption"><strong style="color:var(--color-text-strong);font-weight:400;">Regra de formas:</strong> o que se clica é cápsula (border-radius 999px); o que se lê ou vê (texto, fotografias, blocos, linhas) é recto. A forma une, o material distingue: vidro para navegação, laranja sólido para acção. Uppercase, letter-spacing 0.10em. Altura mínima 44px (56px no hero). Hover e foco: light chase, uma luz âmbar → creme que corre à volta do botão no sentido dos ponteiros do relógio, com um brilho suave nos botões cheios. Parada com prefers-reduced-motion. Sem outras sombras.</p>
+    </div>
+
+    <div class="component-block">
+      <span class="ds-label">Input + acção</span>
+      <div class="component-demo">
+        <div style="display:flex;">
+          <input class="ds-input" type="email" placeholder="o teu email" aria-label="Email">
+          <button class="btn-form">Acompanhar</button>
+        </div>
+      </div>
+      <p class="ds-caption">Input sem border-radius, border-right:none para coser ao botão. Sempre em par. O input arredonda à esquerda e o .btn-form à direita, formando uma só cápsula. O botão do formulário é estático, sem light chase.</p>
+    </div>
+
+    <div class="component-block">
+      <span class="ds-label">Tag "Agora" com pulse</span>
+      <div class="component-demo">
+        <div style="display:flex;align-items:center;">
+          <div class="pulse-dot">
+            <span class="pulse-core"></span>
+            <span class="pulse-ring"></span>
+          </div>
+          <span style="font-family:'Anybody',sans-serif;font-size:10px;font-weight:400;letter-spacing:0.14em;text-transform:uppercase;color:#4A4540;margin-left:10px;">Agora</span>
+        </div>
+      </div>
+      <p class="ds-caption">Dot laranja 7px com pulse CSS. Só no cabeçalho da página Agora ("Actualizado em…"); nunca no menu. Texto: Anybody 10px / uppercase / decorativo (#4A4540, não é texto de conteúdo). Parado com prefers-reduced-motion.</p>
+    </div>
+
+    <div class="component-block">
+      <span class="ds-label">Linha divisória</span>
+      <div class="component-demo">
+        <div style="height:0.5px;background:var(--color-border);"></div>
+      </div>
+      <p class="ds-caption">0.5px / --color-border. Separa secções. Nunca 1px.</p>
+    </div>
+  </section>
+
+  <!-- ══ 5. PADRÕES ══ -->
+  <section class="ds-section" id="patterns">
+    <div class="ds-section-header">
+      <span class="ds-section-num">05</span>
+      <span class="ds-section-title">Padrões</span>
+    </div>
+
+    <div class="component-block">
+      <span class="ds-label">Cabeçalho de secção</span>
+      <div class="pattern-demo">
+        <div class="section-meta-demo">
+          <span class="section-meta-tag">A construir</span>
+          <div class="section-meta-rule"></div>
+        </div>
+        <div style="font-family:var(--font-display);font-size:42px;font-weight:300;color:var(--color-text-strong);line-height:1.1;">Este site</div>
+      </div>
+      <p class="ds-caption">Label orange + linha border + título display. Padrão de entrada para todas as secções de conteúdo.</p>
+    </div>
+
+    <div class="component-block">
+      <span class="ds-label">Bloco de conteúdo completo</span>
+      <div class="pattern-demo">
+        <div class="section-meta-demo">
+          <span class="section-meta-tag">A pensar em</span>
+          <div class="section-meta-rule"></div>
+        </div>
+        <div style="font-family:var(--font-display);font-size:42px;font-weight:300;color:var(--color-text-strong);line-height:1.1;margin-bottom:var(--space-5);">IA no trabalho</div>
+        <div style="font-family:'Anybody',sans-serif;font-size:14px;font-weight:300;line-height:1.9;color:var(--color-text-base);">
+          <p>O meu CTO acredita que em três anos ninguém na área vai ser necessário. Eu não sei se concordo, mas também não sei se discordo — e essa incerteza já é informação.</p>
+        </div>
+      </div>
+      <p class="ds-caption">Composição completa: tag orange → linha → título display → corpo text-base. Blocos separados por border 0.5px.</p>
+    </div>
+
+    <div class="component-block">
+      <span class="ds-label">Footer</span>
+      <div class="pattern-demo" style="display:flex;justify-content:space-between;align-items:center;padding:1.5rem 2rem;">
+        <span style="font-size:11px;letter-spacing:0.06em;color:var(--color-dim);font-weight:300;">Actualizado: Maio 2026</span>
+        <div style="display:flex;">
+          <input class="ds-input" type="email" placeholder="o teu email" aria-label="Email" style="width:180px;">
+          <button class="btn-form">Acompanhar</button>
+        </div>
+      </div>
+      <p class="ds-caption">Data à esquerda em ghost (decorativo — não é texto de conteúdo). Email capture à direita. Sem links extra.</p>
+    </div>
+
+  </section>
+
+</div>
+</body>
+</html>

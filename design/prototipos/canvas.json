@@ -1,0 +1,165 @@
+{
+  "v": 3,
+  "attachments": {},
+  "createdOnFiles": {
+    "at": "2026-11-29T21:25:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "t",
+    "p",
+    "t4",
+    "m"
+  ],
+  "pages": [],
+  "title": "Honest Navigator — Hero: Exposição vs Luz",
+  "boards": {
+    "Agora.dc.html": {
+      "expand": "fill",
+      "h": 2000,
+      "is_interactive": true,
+      "title": "Agora",
+      "w": 1440,
+      "x": 0,
+      "y": 1400
+    },
+    "Fontes.dc.html": {
+      "h": 1600,
+      "title": "Fontes display",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    },
+    "Juntas.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "3 · Exposição + luz",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "Luz.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "2 · Luz no cursor",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "1 · Exposição (scroll)",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Projectos.dc.html": {
+      "expand": "fill",
+      "h": 2150,
+      "is_interactive": true,
+      "title": "Projectos",
+      "w": 1440,
+      "x": 1520,
+      "y": 1400
+    },
+    "Hero4.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "4 · Pó que forma o nome + moldura",
+      "w": 1440,
+      "x": 6080,
+      "y": 0
+    },
+    "Menu.dc.html": {
+      "h": 1100,
+      "is_interactive": true,
+      "title": "Menu · quatro opções",
+      "w": 1440,
+      "x": 3040,
+      "y": 1400
+    },
+    "MenuPill.dc.html": {
+      "h": 1320,
+      "is_interactive": true,
+      "title": "Menu · pill de vidro",
+      "w": 1440,
+      "x": 4560,
+      "y": 1720
+    },
+    "HeroMobile.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Hero · mobile",
+      "w": 390,
+      "x": 7600,
+      "y": 0
+    },
+    "AgoraMobile.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Agora · mobile",
+      "w": 390,
+      "x": 8070,
+      "y": 0
+    },
+    "ProjectosMobile.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Projectos · mobile",
+      "w": 390,
+      "x": 8540,
+      "y": 0
+    }
+  },
+  "notes": {
+    "p": {
+      "kind": "title1",
+      "maxW": 2960,
+      "text": "Páginas interiores",
+      "w": 240,
+      "x": 0,
+      "y": 1100
+    },
+    "t": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Hero sem assets: três direcções",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "t4": {
+      "kind": "title1",
+      "maxW": 1440,
+      "text": "Hero 4",
+      "x": 6080,
+      "y": -300
+    },
+    "m": {
+      "kind": "title1",
+      "maxW": 1330,
+      "text": "Mobile",
+      "x": 7600,
+      "y": -300
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Luz.dc.html",
+    "Juntas.dc.html",
+    "Agora.dc.html",
+    "Projectos.dc.html",
+    "Fontes.dc.html",
+    "Hero4.dc.html",
+    "Menu.dc.html",
+    "MenuPill.dc.html",
+    "HeroMobile.dc.html",
+    "AgoraMobile.dc.html",
+    "ProjectosMobile.dc.html"
+  ]
+}

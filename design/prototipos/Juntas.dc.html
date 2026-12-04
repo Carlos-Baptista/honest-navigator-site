@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Hero — Exposição com luz</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@300;400;500&family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#1C1B17}
+[style*="Fraunces"]{font-variation-settings:'SOFT' 0,'WONK' 0}
+a{color:#C4B49A}a:hover{color:#EDE5D8}
+.hn-scroll{scrollbar-width:thin;scrollbar-color:#3A3530 transparent}
+.hn-nav a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;line-height:1}
+.hn-btn:focus-visible,.hn-nav a:focus-visible{outline:1px solid #C8A040;outline-offset:4px}
+@property --hn-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.hn-btn{position:relative;transition:box-shadow .3s}
+.hn-btn::before{content:"";position:absolute;inset:-2px;padding:2px;border-radius:inherit;background:conic-gradient(from var(--hn-a),transparent 0 62%,#C8A040 80%,#F5EDD0 90%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none}
+.hn-btn:hover,.hn-btn:focus-visible{box-shadow:0 0 28px rgba(200,160,64,.28)}
+.hn-btn:hover::before,.hn-btn:focus-visible::before{opacity:1;animation:hn-chase 1.8s linear infinite}
+@keyframes hn-chase{to{--hn-a:360deg}}
+.hn-pulse{position:relative;flex-shrink:0;width:7px;height:7px;border-radius:50%;background:#C8601A}
+.hn-pulse::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid #C8601A;animation:hn-pulse 2.4s ease-out infinite}
+@keyframes hn-pulse{from{transform:scale(1);opacity:.8}to{transform:scale(3.4);opacity:0}}
+@keyframes hn-drift{0%{transform:translate(0,0)}50%{transform:translate(14px,-22px)}100%{transform:translate(0,0)}}
+.hn-dust{animation:hn-drift ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.hn-dust,.hn-btn::before,.hn-pulse::after{animation:none}.hn-fade{transition:none!important}}
+.pl{position:relative;display:inline-flex;align-items:center;padding:4px;border-radius:999px;background:rgba(34,32,24,0.30);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:0.5px solid rgba(237,229,216,0.12);box-shadow:inset 0 1px 0 rgba(255,245,225,0.10),0 4px 16px rgba(0,0,0,0.22)}
+.pl a{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;border-radius:999px;color:#C4B49A;text-decoration:none;font-size:11px;font-weight:400;letter-spacing:.10em;text-transform:uppercase;line-height:1;transition:color .25s}.pl a:nth-of-type(1){width:112px}.pl a:nth-of-type(2){width:132px}.pl a:nth-of-type(3){width:104px;margin-left:8px}.pl a:hover,.pl a[aria-current]{color:#EDE5D8}.pl a:focus-visible{outline:1px solid #C8A040;outline-offset:2px}
+.pl .n{font-size:10px;color:#A89880;font-variant-numeric:tabular-nums;transition:color .25s}.pl a:hover .n,.pl a[aria-current] .n{color:#C8A040}.pl .ext svg{opacity:0;transform:translate(-3px,3px);transition:opacity .2s,transform .2s}.pl .ext:hover svg,.pl .ext:focus-visible svg{opacity:1;transform:none}
+.ind{position:absolute;z-index:1;top:4px;height:40px;border-radius:999px;background:linear-gradient(180deg,rgba(237,229,216,0.16),rgba(232,190,120,0.08));border:0.5px solid rgba(237,229,216,0.2);box-shadow:inset 0 1px 0 rgba(255,245,225,0.2),0 0 20px rgba(200,160,64,0.18);transition:left .5s cubic-bezier(.3,1.35,.5,1),width .5s cubic-bezier(.3,1.35,.5,1),opacity .25s;pointer-events:none}
+@media (prefers-reduced-motion: reduce){.ind,.pl a,.pl .n{transition:none}}@media (prefers-reduced-transparency: reduce){.pl{background:#222018;backdrop-filter:none;-webkit-backdrop-filter:none}}
+</style>
+</helmet>
+<div class="hn-scroll" onScroll="{{ onScroll }}" onMouseMove="{{ onMove }}" onMouseLeave="{{ onLeave }}" style="width: 1440px; height: 900px; overflow-y: auto; overflow-x: hidden; background: #1C1B17; font-family: 'Anybody', sans-serif; font-weight: 300; color: #C4B49A; position: relative">
+<div style="height: 1700px; position: relative">
+<div style="position: sticky; top: 0; height: 900px; overflow: hidden; box-sizing: border-box; padding: 40px 120px; display: flex; flex-direction: column">
+
+<div aria-hidden="true" style="position: absolute; inset: 0; background: #000; opacity: {{ shade }}; pointer-events: none"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: {{ pool }}; opacity: {{ poolO }}; mix-blend-mode: screen; pointer-events: none"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 28% 18%, rgba(200,160,64,0.20), rgba(200,96,26,0.06) 45%, transparent 75%); opacity: {{ glow }}; pointer-events: none"></div>
+<svg aria-hidden="true" width="1440" height="900" style="position: absolute; inset: 0; opacity: {{ grain }}; mix-blend-mode: soft-light; pointer-events: none"><filter id="hn-grain3"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="1440" height="900" filter="url(#hn-grain3)"></rect></svg>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none">
+<sc-for list="{{ dust }}" as="d" hint-placeholder-count="48">
+<span class="hn-dust" style="position: absolute; left: {{ d.x }}px; top: {{ d.y }}px; width: {{ d.s }}px; height: {{ d.s }}px; border-radius: 50%; background: #F5EDD0; opacity: {{ d.o }}; animation-duration: {{ d.dur }}s; animation-delay: -{{ d.del }}s"></span>
+</sc-for>
+</div>
+
+<nav class="hn-nav" aria-label="Principal" style="position: relative; z-index: 2; height: 44px; display: flex; justify-content: space-between; align-items: center">
+<a href="Juntas.dc.html" aria-current="page" style="font-family: 'Fraunces', Georgia, serif; font-size: 22px; color: #EDE5D8">The Honest Navigator</a>
+<div class="pl" onMouseMove="{{ navMove }}" onMouseLeave="{{ navLeave }}">
+<span aria-hidden="true" style="position: absolute; inset: 0; z-index: 1; border-radius: 999px; pointer-events: none; background: {{ navSpec }}"></span>
+<span aria-hidden="true" class="ind" style="left: {{ navLeft }}px; width: {{ navW }}px; opacity: {{ navIndO }}"></span>
+<a href="Agora.dc.html" onMouseEnter="{{ navH0 }}" onFocus="{{ navH0 }}"><span class="n">01</span>Agora</a>
+<a href="Projectos.dc.html" onMouseEnter="{{ navH1 }}" onFocus="{{ navH1 }}"><span class="n">02</span>Projectos</a>
+<a class="ext" href="https://payhip.com/sircharlesvonbaptist" onMouseEnter="{{ navH2 }}" onFocus="{{ navH2 }}">Presets<svg aria-hidden="true" width="9" height="9" viewBox="0 0 10 10"><path d="M2 8L8 2M3.5 2H8V6.5" stroke="currentColor" stroke-width="1.1" fill="none"></path></svg></a>
+</div>
+</nav>
+
+<main style="position: relative; flex-grow: 1">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 28px">
+<div style="display: flex; align-items: center; gap: 16px; max-width: 520px">
+<span style="font-size: 11px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: #C8601A; white-space: nowrap">{{ status }}</span>
+<span style="flex-grow: 1; height: 0.5px; background: rgba(200,186,168,0.14)"></span>
+</div>
+<h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 250; font-size: 168px; line-height: 0.95; letter-spacing: -0.015em; color: #EDE5D8; filter: {{ headFilter }}">The Honest<br>Navigator</h1>
+<div class="hn-fade" style="position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; opacity: {{ reveal }}; transform: translateY({{ lift }}px); transition: opacity .2s linear">
+<p style="margin: 0; max-width: 460px; font-size: 18px; line-height: 1.6; color: #C4B49A">Não é um portfolio. É um lugar para documentar o processo.</p>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+<a class="hn-btn" href="https://payhip.com/sircharlesvonbaptist" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border-radius: 999px; background: #C8601A; color: #EDE5D8; text-decoration: none; font-size: 12px; font-weight: 400; letter-spacing: 0.10em; text-transform: uppercase">Receber o preset Natural</a>
+<span style="font-size: 12px; color: #A89880">Grátis, via Payhip</span>
+</div>
+</div>
+</div>
+<div aria-hidden="true" style="position: absolute; top: -80px; bottom: -80px; left: -120px; right: -120px; padding: 80px 120px; display: flex; flex-direction: column; justify-content: center; gap: 28px; pointer-events: none; opacity: {{ beamO }}; -webkit-mask-image: {{ mask }}; mask-image: {{ mask }}">
+<div style="visibility: hidden; display: flex; align-items: center; gap: 16px; max-width: 520px"><span style="font-size: 11px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap">A expor</span></div>
+<span style="display: block; font-family: 'Fraunces', Georgia, serif; font-weight: 250; font-size: 168px; line-height: 0.95; letter-spacing: -0.015em; color: #EDE5D8; text-shadow: 0 0 28px rgba(232,180,90,0.55), 0 0 80px rgba(200,96,26,0.35)">The Honest<br>Navigator</span>
+<div style="visibility: hidden; display: flex; align-items: flex-end; justify-content: space-between; gap: 48px">
+<span style="display: block; max-width: 460px; font-size: 18px; line-height: 1.6">Não é um portfolio. É um lugar para documentar o processo.</span>
+<span style="display: flex; flex-direction: column; gap: 10px"><span style="display: block; height: 48px"></span><span style="font-size: 12px">Grátis</span></span>
+</div>
+</div>
+</main>
+
+<footer style="position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div role="img" aria-label="Fotómetro: {{ evLabel }}" style="position: relative; width: 380px; height: 34px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; height: 14px">
+<sc-for list="{{ ticks }}" as="t" hint-placeholder-count="19">
+<span style="width: 1px; height: {{ t.h }}px; background: {{ t.c }}"></span>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; margin-top: 6px; font-size: 10px; letter-spacing: 0.06em; color: #8B7D6B">
+<span>−3</span><span>−2</span><span>−1</span><span>0</span><span>+1</span><span>+2</span><span>+3</span>
+</div>
+<span style="position: absolute; top: -8px; left: {{ needle }}%; width: 7px; height: 7px; margin-left: -3px; border-radius: 50%; background: #C8A040"></span>
+</div>
+<div style="display: flex; gap: 20px; font-size: 12px; font-weight: 400; letter-spacing: 0.08em; color: #C4B49A; font-variant-numeric: tabular-nums">
+<span>f/2.8</span><span>{{ shutter }}</span><span>ISO 400</span><span style="color: #C8A040">EV {{ evLabel }}</span>
+</div>
+</div>
+<span class="hn-fade" style="font-size: 11px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: #8B7D6B; opacity: {{ hint }}">Ilumina com o cursor. Faz scroll para expor ↓</span>
+</footer>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"radius":{"editor":"range","default":300,"min":160,"max":560,"step":10,"unit":"px","section":"Luz"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { p: 0, x: 520, y: 380, idle: true };
+  }
+  componentDidMount() {
+    this.t0 = Date.now();
+    this.reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (this.reduce) return;
+    this.timer = setInterval(() => {
+      if (!this.state.idle || this.state.p >= 0.999) return;
+      const t = (Date.now() - this.t0) / 1000;
+      this.setState({ x: 640 + Math.cos(t * 0.32) * 380, y: 440 + Math.sin(t * 0.47) * 170 });
+    }, 40);
+  }
+  componentWillUnmount() {
+    if (this.timer) clearInterval(this.timer);
+  }
+  navVals(cur) {
+    const pos = [4, 116, 256], ws = [112, 132, 104], W = 364, h = this.state.navH, idx = (h === undefined || h === null) ? cur : h, m = this.state.navM;
+    return {
+      navLeft: pos[idx == null ? 0 : idx], navW: ws[idx == null ? 0 : idx], navIndO: idx == null ? 0 : 1,
+      navSpec: m ? 'radial-gradient(circle 70px at ' + m[0] + 'px ' + m[1] + 'px, rgba(255,240,210,0.20), rgba(255,240,210,0.05) 50%, transparent 100%)' : 'none',
+      navH0: () => this.setState({ navH: 0 }), navH1: () => this.setState({ navH: 1 }), navH2: () => this.setState({ navH: 2 }),
+      navMove: (e) => { const r = e.currentTarget.getBoundingClientRect(), k = W / r.width; this.setState({ navM: [Math.round((e.clientX - r.left) * k), Math.round((e.clientY - r.top) * k)] }); },
+      navLeave: () => this.setState({ navH: null, navM: null })
+    };
+  }
+  renderVals() {
+    const p = Math.max(0, Math.min(1, this.state.p || 0));
+    const x = this.state.x, y = this.state.y;
+    const r0 = this.props.radius ?? 300;
+    const r = r0 + p * p * 1500;
+    const shutters = ['1/1000','1/800','1/640','1/500','1/400','1/320','1/250','1/200','1/160','1/125'];
+    const step = Math.round(p * 9);
+    const ev = -3 + step / 3;
+    const evLabel = ev === 0 ? '0.0' : (ev < 0 ? '−' : '+') + Math.abs(ev).toFixed(1);
+    const ticks = [];
+    for (let i = 0; i <= 18; i++) {
+      const major = i % 3 === 0;
+      const lit = (i - 9) / 3 <= ev && i <= 9;
+      ticks.push({ h: major ? 14 : 7, c: lit ? '#C8A040' : (major ? '#8B7D6B' : '#5A5048') });
+    }
+    const dust = [];
+    for (let i = 0; i < 48; i++) {
+      const rx = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
+      const ry = Math.abs(Math.sin(i * 78.233) * 12345.6789) % 1;
+      const rs = Math.abs(Math.sin(i * 3.7) * 999.1) % 1;
+      const px = 40 + rx * 1360, py = 60 + ry * 780;
+      const d = Math.hypot(px - x, py - y);
+      const near = Math.max(0, 1 - d / (r0 * 1.2)) * (1 - p);
+      dust.push({ x: px.toFixed(0), y: py.toFixed(0), s: (1 + rs * 2.5).toFixed(1), o: (0.02 + near * 0.95 + p * 0.25).toFixed(3), dur: (9 + rs * 10).toFixed(1), del: (rx * 12).toFixed(1) });
+    }
+    const reveal = Math.max(0, Math.min(1, (p - 0.72) / 0.28));
+    const b = 0.16 + 0.84 * p;
+    return {
+      ...this.navVals(null),
+      onScroll: (e) => {
+        const el = e.currentTarget;
+        const max = el.scrollHeight - el.clientHeight;
+        this.setState({ p: max > 0 ? el.scrollTop / max : 0 });
+      },
+      onMove: (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const k = 1440 / rect.width;
+        this.setState({ x: (e.clientX - rect.left) * k, y: (e.clientY - rect.top) * k, idle: false });
+      },
+      onLeave: () => { this.t0 = Date.now(); this.setState({ idle: true }); },
+      pool: 'radial-gradient(circle ' + (r0 * 1.5) + 'px at ' + x + 'px ' + y + 'px, rgba(245,210,140,0.30), rgba(200,160,64,0.22) 18%, rgba(200,96,26,0.10) 45%, transparent 72%)',
+      poolO: (1 - p).toFixed(3),
+      mask: p >= 0.999 ? 'none' : 'radial-gradient(circle ' + r.toFixed(0) + 'px at ' + x.toFixed(0) + 'px ' + (y - 4).toFixed(0) + 'px, #000 0%, #000 32%, rgba(0,0,0,0.55) 62%, transparent 100%)',
+      beamO: (1 - p * 0.6).toFixed(3),
+      headFilter: 'brightness(' + b.toFixed(3) + ')',
+      shade: ((1 - p) * 0.55).toFixed(3),
+      glow: (p * p).toFixed(3),
+      grain: (0.05 + (1 - p) * 0.12).toFixed(3),
+      reveal: reveal.toFixed(3),
+      lift: ((1 - reveal) * 16).toFixed(1),
+      hint: Math.max(0, 1 - p * 3).toFixed(3),
+      status: p >= 0.999 ? 'Exposto' : 'A expor',
+      shutter: shutters[step],
+      evLabel: evLabel,
+      needle: ((ev + 3) / 6 * 100).toFixed(2),
+      ticks: ticks,
+      dust: dust
+    };
+  }
+}
+</script>
+</body>
+</html>

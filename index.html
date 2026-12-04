@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Honest Navigator</title>
+<meta name="hn-title-en" content="The Honest Navigator">
+<meta name="description" content="The Honest Navigator: developer e criador de conteúdo. Não é um portfolio, é um lugar para documentar o processo.">
+<meta name="theme-color" content="#1C1B17">
+<meta property="og:title" content="The Honest Navigator">
+<meta property="og:description" content="Não é um portfolio. É um lugar para documentar o processo.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/anybody-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/hero.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<script defer src="assets/js/i18n.js"></script>
+<script defer src="assets/js/nav-pill.js"></script>
+<script defer src="assets/js/hero.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content">Saltar para o conteúdo</a>
+
+<header class="site-header">
+  <a class="brand" href="./" aria-current="page">The Honest Navigator</a>
+  <div class="lang-switch" role="group" aria-label="Idioma" data-en-label="Language">
+    <button type="button" data-lang="pt" aria-pressed="true">PT</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<nav class="nav-pill" aria-label="Principal" data-en-label="Main">
+  <span class="nav-pill__ind" aria-hidden="true"></span>
+  <a href="agora/"><span class="n">01</span><span data-en="Now">Agora</span></a>
+  <a href="projectos/"><span class="n">02</span><span data-en="Projects">Projectos</span></a>
+  <a class="ext" href="https://payhip.com/sircharlesvonbaptist">Presets<svg aria-hidden="true" width="9" height="9" viewBox="0 0 10 10"><path d="M2 8L8 2M3.5 2H8V6.5" stroke="currentColor" stroke-width="1.1" fill="none"/></svg><span class="sr-only" data-en="(Payhip store)">(loja Payhip)</span></a>
+</nav>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__stage">
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="hero__glow" aria-hidden="true"></div>
+      <svg class="hero__grain" aria-hidden="true"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+      <canvas class="hero__dust" aria-hidden="true"></canvas>
+
+      <div class="hero__content">
+        <p class="hero__status label"><span data-hero-status>Exposto</span><span class="hero__readout" aria-hidden="true">· <span data-hero-shutter>1/125</span> · <span data-hero-ev>EV 0.0</span></span></p>
+        <h1 id="hero-title" class="hero__title">The Honest<br>Navigator</h1>
+        <div class="hero__more">
+          <p class="hero__sub" data-en="Not a portfolio. A place to document the process.">Não é um portfolio. É um lugar para documentar o processo.</p>
+          <div class="hero__cta">
+            <a class="btn btn--hero" href="https://payhip.com/sircharlesvonbaptist" data-en="Get the Natural preset">Receber o preset Natural</a>
+            <span class="caption" data-en="Free, via Payhip">Grátis, via Payhip</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__meter" aria-hidden="true">
+        <div class="meter">
+          <div class="meter__ticks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="meter__scale"><span>−3</span><span>−2</span><span>−1</span><span>0</span><span>+1</span><span>+2</span><span>+3</span></div>
+          <span class="meter__needle"></span>
+        </div>
+        <div class="hero__settings"><span>f/2.8</span><span data-hero-shutter>1/125</span><span>ISO 400</span><span class="ev" data-hero-ev>EV 0.0</span></div>
+      </div>
+
+      <p class="hero__hint" aria-hidden="true">
+        <span class="hint-pointer" data-en="Move the light. Scroll to expose ↓">Mexe a luz. Faz scroll para expor ↓</span>
+        <span class="hint-touch" data-en="Touch to move the light. Swipe to expose">Toca para mover a luz. Desliza para expor</span>
+      </p>
+
+      <div class="lang-switch hero__lang" role="group" aria-label="Idioma" data-en-label="Language">
+        <button type="button" data-lang="pt" aria-pressed="true">PT</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" aria-label="Índice" data-en-label="Index">
+    <div class="home-index">
+      <a class="index-row" href="agora/">
+        <span class="index-row__n">01</span>
+        <span class="index-row__title" data-en="Now">Agora</span>
+        <span class="index-row__meta" data-en="What I'm working on">O que tenho em mãos</span>
+        <span class="index-row__arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8L8 2M3.5 2H8V6.5" stroke="currentColor" stroke-width="1" fill="none"/></svg></span>
+      </a>
+      <a class="index-row" href="projectos/">
+        <span class="index-row__n">02</span>
+        <span class="index-row__title" data-en="Projects">Projectos</span>
+        <span class="index-row__meta" data-en="Done and not yet">Feito e por fazer</span>
+        <span class="index-row__arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8L8 2M3.5 2H8V6.5" stroke="currentColor" stroke-width="1" fill="none"/></svg></span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-meta">
+    <span>f/2.8 · 1/125 · ISO 400</span>
+    <a href="https://www.instagram.com/sircharlesvonbaptist/">@sircharlesvonbaptist</a>
+    <div class="lang-switch" role="group" aria-label="Idioma" data-en-label="Language">
+      <button type="button" data-lang="pt" aria-pressed="true">PT</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

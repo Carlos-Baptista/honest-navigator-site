@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Menu — pill de vidro</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@300;400;500&family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#1C1B17}
+[style*="Fraunces"]{font-variation-settings:'SOFT' 0,'WONK' 0}
+.pl{position:relative;display:inline-flex;align-items:center;padding:6px;border-radius:999px;background:rgba(34,32,24,0.42);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:0.5px solid rgba(237,229,216,0.16);box-shadow:inset 0 1px 0 rgba(255,245,225,0.14),inset 0 -1px 0 rgba(0,0,0,0.3),0 10px 34px rgba(0,0,0,0.4)}
+.pl a{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:7px;width:132px;height:44px;border-radius:999px;color:#C4B49A;text-decoration:none;font-size:11px;font-weight:400;letter-spacing:.10em;text-transform:uppercase;transition:color .25s,text-shadow .3s}
+.pl a:hover,.pl a[aria-current]{color:#EDE5D8}
+.pl a:focus-visible{outline:1px solid #C8A040;outline-offset:2px}
+.pl .n{font-size:10px;color:#A89880;font-variant-numeric:tabular-nums;transition:color .25s}.pl a:hover .n,.pl a[aria-current] .n{color:#C8A040}
+.pl .ext svg{opacity:0;transform:translate(-3px,3px);transition:opacity .2s,transform .2s}.pl .ext:hover svg,.pl .ext:focus-visible svg{opacity:1;transform:none}
+.ind{position:absolute;z-index:1;top:6px;height:44px;width:132px;border-radius:999px;transition:left .5s cubic-bezier(.3,1.35,.5,1)}
+.v2 a:hover{text-shadow:0 0 14px rgba(232,180,90,.7)}
+@keyframes hn-drift{0%{transform:translate(0,0)}50%{transform:translate(14px,-20px)}100%{transform:translate(0,0)}}
+.dust{position:absolute;border-radius:50%;background:#F5EDD0;animation:hn-drift ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.ind,.pl a,.pl .n{transition:none}.dust{animation:none}}
+@media (prefers-reduced-transparency: reduce){.pl{background:#222018;backdrop-filter:none;-webkit-backdrop-filter:none}}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1320px; box-sizing: border-box; padding: 64px 120px; background: #1C1B17; font-family: 'Anybody', sans-serif; font-weight: 300; color: #C4B49A; display: flex; flex-direction: column; gap: 36px">
+<header style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 11px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: #C8601A">Menu</span>
+<h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: 42px; line-height: 1.1; color: #EDE5D8">Pill de vidro, duas formas de marcar a página</h1>
+<p style="margin: 0; font-size: 14px; line-height: 1.7; max-width: 820px">Passa o rato por dentro de cada pill: o vidro apanha a luz do cursor. Só as páginas do site são numeradas; o Presets fica sem número porque sai do site, e é isso que o distingue (a seta só aparece no hover).</p>
+</header>
+
+<sc-for list="{{ demos }}" as="d" hint-placeholder-count="2">
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'Fraunces', Georgia, serif; font-size: 22px; color: #EDE5D8">{{ d.title }}</span><span style="font-size: 13px; color: #A89880">{{ d.desc }}</span></div>
+<div style="position: relative; height: 360px; overflow: hidden; border: 0.5px solid rgba(200,186,168,0.14); background: #1C1B17">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(ellipse 45% 70% at 30% 20%, rgba(200,160,64,0.30), rgba(200,96,26,0.10) 50%, transparent 75%), radial-gradient(circle 220px at 78% 30%, rgba(200,96,26,0.22), transparent 70%)"></div>
+<span aria-hidden="true" style="position: absolute; left: 40px; top: 10px; font-family: 'Fraunces', Georgia, serif; font-weight: 250; font-size: 260px; line-height: 1; letter-spacing: -0.02em; color: #EDE5D8; opacity: 0.9; white-space: nowrap">Navigator</span>
+<div aria-hidden="true" style="position: absolute; inset: 0">
+<sc-for list="{{ dust }}" as="p" hint-placeholder-count="30">
+<span class="dust" style="left: {{ p.x }}px; top: {{ p.y }}px; width: {{ p.s }}px; height: {{ p.s }}px; opacity: {{ p.o }}; animation-duration: {{ p.dur }}s; animation-delay: -{{ p.del }}s"></span>
+</sc-for>
+</div>
+<div style="position: absolute; left: 32px; right: 32px; top: 28px; display: flex; justify-content: space-between; align-items: center">
+<span style="font-family: 'Fraunces', Georgia, serif; font-size: 22px; color: #EDE5D8; text-shadow: 0 1px 12px rgba(0,0,0,0.5)">The Honest Navigator</span>
+<nav class="pl {{ d.cls }}" aria-label="{{ d.title }}" onMouseMove="{{ d.move }}" onMouseLeave="{{ d.leave }}">
+<span aria-hidden="true" style="position: absolute; inset: 0; z-index: 1; border-radius: 999px; pointer-events: none; background: {{ d.spec }}"></span>
+<span aria-hidden="true" class="ind" style="left: {{ d.indLeft }}px; {{ d.indStyle }}"></span>
+<a href="#" aria-current="page" onMouseEnter="{{ d.h0 }}"><span class="n">01</span>Agora</a>
+<a href="#" onMouseEnter="{{ d.h1 }}"><span class="n">02</span>Projectos</a>
+<span aria-hidden="true" style="position: relative; z-index: 2; width: 1px; height: 18px; margin: 0 8px; background: rgba(237,229,216,0.16)"></span>
+<a class="ext" href="#" onMouseEnter="{{ d.h2 }}">Presets<svg aria-hidden="true" width="9" height="9" viewBox="0 0 10 10"><path d="M2 8L8 2M3.5 2H8V6.5" stroke="currentColor" stroke-width="1.1" fill="none"></path></svg></a>
+</nav>
+<span style="font-size: 11px; font-weight: 400; letter-spacing: 0.10em; color: #C4B49A">PT / EN</span>
+</div>
+</div>
+</section>
+</sc-for>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1320}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { h: [null, null], m: [null, null] };
+  }
+  renderVals() {
+    const pos = [6, 138, 287], W = 425, H = 56;
+    const dust = [];
+    for (let i = 0; i < 30; i++) {
+      const rx = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1, ry = Math.abs(Math.sin(i * 78.233) * 12345.6789) % 1, rs = Math.abs(Math.sin(i * 3.7) * 999.1) % 1;
+      dust.push({ x: (20 + rx * 1150).toFixed(0), y: (20 + ry * 320).toFixed(0), s: (1 + rs * 2.5).toFixed(1), o: (0.2 + rs * 0.5).toFixed(2), dur: (9 + rs * 10).toFixed(1), del: (rx * 12).toFixed(1) });
+    }
+    const mk = (i, title, desc, cls, indStyle) => {
+      const hv = this.state.h[i], idx = hv == null ? 0 : hv, m = this.state.m[i];
+      const setH = (v) => { const h = this.state.h.slice(); h[i] = v; this.setState({ h }); };
+      return {
+        title, desc, cls, indStyle,
+        indLeft: pos[idx],
+        spec: m ? 'radial-gradient(circle 70px at ' + m[0] + 'px ' + m[1] + 'px, rgba(255,240,210,0.20), rgba(255,240,210,0.05) 50%, transparent 100%)' : 'none',
+        h0: () => setH(0), h1: () => setH(1), h2: () => setH(2),
+        move: (e) => { const r = e.currentTarget.getBoundingClientRect(), k = W / r.width; const mm = this.state.m.slice(); mm[i] = [Math.round((e.clientX - r.left) * k), Math.round((e.clientY - r.top) * k)]; this.setState({ m: mm }); },
+        leave: () => { const h = this.state.h.slice(), mm = this.state.m.slice(); h[i] = null; mm[i] = null; this.setState({ h, m: mm }); }
+      };
+    };
+    return {
+      dust: dust,
+      demos: [
+        mk(0, 'E · Cápsula', 'A página actual fica dentro de uma cápsula de vidro mais clara. No hover, a cápsula desliza até ao link, com uma pequena mola, e volta quando sais.', 'v1',
+          'background: linear-gradient(180deg, rgba(237,229,216,0.16), rgba(237,229,216,0.05)); border: 0.5px solid rgba(237,229,216,0.2); box-shadow: inset 0 1px 0 rgba(255,245,225,0.2), 0 0 18px rgba(200,160,64,0.14)'),
+        mk(1, 'F · Luz por baixo', 'Sem cápsula: um filete de luz âmbar no fundo do vidro marca a página e desliza no hover, e o texto ganha brilho. Mais discreto, mais "luz".', 'v2',
+          'background: radial-gradient(ellipse 34% 14% at 50% 100%, rgba(232,180,90,0.95), rgba(200,96,26,0.35) 55%, transparent 100%)')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
