@@ -35,10 +35,22 @@
 /* Índice numerado (Projectos e home) */
 .index-row {
   display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 260px) 24px; gap: 24px; align-items: start;
+  position: relative; isolation: isolate;
   padding: 32px 0; border-bottom: 0.5px solid var(--color-border); text-decoration: none; color: var(--color-text-base);
-  transition: background .3s;
 }
-.index-row:hover { background: rgba(200,160,64,0.05); }
+/* o fundo do hover sai para fora da coluna, para o texto não ficar colado às pontas */
+.index-row::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 -24px;
+  background: rgba(200,160,64,0.05); opacity: 0; transition: opacity .3s;
+}
+.index-row:hover::before, .index-row:focus-visible::before { opacity: 1; }
+/* as linhas que tocam no bloco iluminado desaparecem, para não ficarem pontas soltas */
+.index-row { transition: border-color .3s; }
+.index-row:not([aria-disabled="true"]):hover,
+.index-row:has(+ .index-row:not([aria-disabled="true"]):hover) { border-bottom-color: transparent; }
+.index, .home-index { transition: border-color .3s; }
+.index:has(> .index-row:first-child:not([aria-disabled="true"]):hover),
+.home-index:has(> .index-row:first-child:hover) { border-top-color: transparent; }
 .index-row__n { font-size: var(--text-sm); line-height: 44px; letter-spacing: var(--tracking-wide); color: var(--color-text-soft); font-variant-numeric: tabular-nums; }
 .index-row__title { font-family: var(--font-display); font-weight: 300; font-size: 40px; line-height: 1.1; text-wrap: balance; color: var(--color-text-strong); transition: color .3s; }
 .index-row:hover .index-row__title { color: var(--color-cream); }
@@ -48,7 +60,7 @@
 .index-row__arrow svg { transition: transform .3s; }
 .index-row:hover .index-row__arrow svg { transform: translate(3px, -3px); }
 .index-row[aria-disabled="true"] { cursor: default; }
-.index-row[aria-disabled="true"]:hover { background: none; }
+.index-row[aria-disabled="true"]::before { display: none; }
 
 /* Projectos: destaque dos presets com visor antes/depois */
 .feature {
@@ -109,5 +121,6 @@
   .index-row__title { grid-area: t; font-size: 32px; }
   .index-row__meta { grid-area: m; font-size: var(--text-xs); line-height: 1.6; }
   .index-row__arrow { grid-area: a; height: 35px; }
+  .index-row::before { inset: 0 -14px; }
   .cta-band { margin-top: 80px; }
 }
