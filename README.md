@@ -26,6 +26,7 @@ Todos os caminhos são relativos, por isso o site funciona tanto nesse endereço
 index.html              hero (o pó forma o nome, a imagem expõe-se) + índice
 agora/index.html        página "now"
 projectos/index.html    presets (visor antes/depois) + índice de projectos
+media-kit/index.html    media kit (isolado: fora do menu, noindex; o link só se partilha)
 assets/
   css/  tokens.css (design system v1.5), base, components (pill, botões), hero, pages
   js/   i18n.js (PT/EN), nav-pill.js, hero.js, pages.js (brilho + visor de presets)

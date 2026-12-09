@@ -8,6 +8,13 @@
     }, { passive: true });
   }
 
+  // Email montado no browser: quem visita vê-o, os bots que lêem o HTML não o apanham à primeira
+  document.querySelectorAll('[data-mail-u]').forEach((el) => {
+    const addr = el.dataset.mailU + '@' + el.dataset.mailD;
+    el.href = 'mailto:' + addr;
+    if (el.hasAttribute('data-mail-show')) el.textContent = addr;
+  });
+
   // Visor antes/depois: arrastar (ou setas do teclado) e escolher o preset
   const viewer = document.querySelector('[data-viewer]');
   if (!viewer) return;

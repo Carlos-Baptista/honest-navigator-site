@@ -66,6 +66,16 @@ O cursor é a fonte da luz que já segue o rato: um ponto creme com brilho âmba
 - O ponto segue o rato sem atraso.
 - O cursor do sistema volta em campos de texto, com movimento reduzido e em modo de alto contraste.
 
+**9 Dez 2026: media kit numa página isolada.**
+O media kit (`media-kit/`) e o currículo existem, mas não se chega lá a partir do site: quem vem do Instagram não tem de lidar com essa parte. Partilho o link quando quero.
+- Fora do menu, sem links internos a apontar para lá e com `noindex`. Não há `robots.txt` a listá-la, porque esse ficheiro é público e anunciava o endereço.
+- O repositório é público, por isso o media kit fica visível no GitHub. Não tem dados sensíveis. O currículo, se tiver, não entra no repositório (PDF enviado à parte).
+- Só a marca no cabeçalho leva de volta ao site. O caminho é num sentido: o media kit aponta para o site, o site nunca aponta para o media kit.
+- Troca de produto por conteúdo, sem preços por agora. Sem secção de parcerias anteriores, porque ainda não as há.
+- Números: mediana por reel como número principal (conservadora, porque inclui as 5 versões de cada reel) e o melhor reel em destaque à parte. Actualizar só antes de enviar a uma marca.
+- O email é montado no browser, para os bots que lêem o HTML não o apanharem à primeira.
+- Tem folha de impressão com fundo claro, para exportar em PDF quando uma marca pedir anexo.
+
 ## Em aberto
 
 - [ ] Link directo para o produto Natural (0 €) na Payhip. Hoje aponta para a loja.
@@ -74,3 +84,4 @@ O cursor é a fonte da luz que já segue o rato: um ponto creme com brilho âmba
 - [ ] Imagem para partilha (og:image). As capas da Everyday Collection usam Poppins e Lora, que não são a tipografia do site.
 - [ ] Portfolio de fotografia.
 - [ ] Decidir se o hero 3 volta a ser opção ou se fica arquivado.
+- [ ] Media kit: capas dos quatro reels (hoje são só texto, com link para o Instagram).
